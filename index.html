@@ -1,0 +1,2112 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" class="scroll-smooth dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>مطعم أصالة | Asala Fine Dining</title>
+    
+    <!-- Google Fonts: Cairo, Tajawal (Arabic) & Plus Jakarta Sans, Playfair Display (English) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=Playfair+Display:wght@700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        cairo: ['Cairo', 'Plus Jakarta Sans', 'sans-serif'],
+                        tajawal: ['Tajawal', 'Plus Jakarta Sans', 'sans-serif'],
+                        display: ['Playfair Display', 'Cairo', 'serif']
+                    },
+                    colors: {
+                        brand: {
+                            dark: '#0E0E10',
+                            charcoal: '#18181B',
+                            cardDark: '#1F1F23',
+                            gold: '#D4AF37',
+                            goldHover: '#B8962E',
+                            cream: '#FAF8F5',
+                            sand: '#F2EDE4',
+                            muted: '#8E8E93'
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            font-family: 'Tajawal', 'Plus Jakarta Sans', sans-serif;
+            overflow-x: hidden;
+            transition: background-color 0.35s ease, color 0.35s ease;
+        }
+        h1, h2, h3, h4, h5, h6, .font-heading {
+            font-family: 'Cairo', 'Plus Jakarta Sans', sans-serif;
+        }
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 7px;
+            height: 7px;
+        }
+        ::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #D4AF37;
+            border-radius: 4px;
+        }
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+        @keyframes floatSlow {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-8px); }
+        }
+        .animate-float {
+            animation: floatSlow 4s ease-in-out infinite;
+        }
+        @keyframes cartPop {
+            0% { transform: scale(1); }
+            45% { transform: scale(1.12); }
+            100% { transform: scale(1); }
+        }
+        .cart-pop {
+            animation: cartPop 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+        .bg-arabesque {
+            background-image: radial-gradient(rgba(212, 175, 55, 0.14) 1px, transparent 1px);
+            background-size: 24px 24px;
+        }
+    </style>
+</head>
+<body class="bg-brand-cream text-brand-charcoal dark:bg-brand-dark dark:text-gray-100 antialiased selection:bg-brand-gold selection:text-brand-dark">
+
+    <!-- ==================== NAVIGATION BAR ==================== -->
+    <header id="navbar" class="fixed top-0 inset-x-0 z-40 transition-all duration-300 bg-white/95 dark:bg-brand-dark/95 backdrop-blur-md border-b border-gray-200/80 dark:border-white/10">
+                <!-- Desktop & Top Options Links Row -->
+                <nav aria-label="Primary Navigation" class="hidden md:flex items-center gap-2 lg:gap-4 text-xs lg:text-sm font-bold">
+                    <a href="#home" data-i18n="navHome" class="px-2.5 py-2 rounded-xl text-amber-700 dark:text-brand-gold hover:bg-brand-sand/70 dark:hover:bg-white/5 transition-colors whitespace-nowrap">الرئيسية</a>
+                    <a href="#about" data-i18n="navAbout" class="px-2.5 py-2 rounded-xl text-gray-700 dark:text-gray-300 hover:text-amber-700 dark:hover:text-brand-gold hover:bg-brand-sand/70 dark:hover:bg-white/5 transition-colors whitespace-nowrap">قصتنا</a>
+                    <a href="#menu" data-i18n="navMenu" class="px-2.5 py-2 rounded-xl text-gray-700 dark:text-gray-300 hover:text-amber-700 dark:hover:text-brand-gold hover:bg-brand-sand/70 dark:hover:bg-white/5 transition-colors whitespace-nowrap">قائمة الطعام</a>
+                    <a href="#offers" data-i18n="navOffers" class="px-2.5 py-2 rounded-xl text-gray-700 dark:text-gray-300 hover:text-amber-700 dark:hover:text-brand-gold hover:bg-brand-sand/70 dark:hover:bg-white/5 transition-colors whitespace-nowrap">العروض</a>
+                    <a href="#reservation" data-i18n="navReserve" class="px-2.5 py-2 rounded-xl text-gray-700 dark:text-gray-300 hover:text-amber-700 dark:hover:text-brand-gold hover:bg-brand-sand/70 dark:hover:bg-white/5 transition-colors whitespace-nowrap">حجز طاولة</a>
+
+                    <!-- Clickable Cart Option Directly Inside Top Navigation Options -->
+                    <button type="button" id="cart-trigger-btn" onclick="toggleCart()" aria-label="سلة الطلبات"
+                            class="group cursor-pointer inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-gradient-to-r from-amber-500 to-brand-gold hover:from-amber-400 hover:to-yellow-300 active:scale-95 focus:outline-none focus:ring-2 focus:ring-brand-gold text-brand-dark font-heading font-extrabold text-xs lg:text-sm shadow-md shadow-amber-500/25 border border-amber-600/30 transition-all whitespace-nowrap">
+                        <i class="fa-solid fa-cart-shopping text-sm lg:text-base transition-transform group-hover:-translate-y-0.5"></i>
+                        <span data-i18n="navCart">السلة</span>
+                        <span id="cart-badge" class="min-w-[20px] h-[20px] px-1.5 rounded-full bg-brand-dark text-brand-gold text-[11px] font-black inline-flex items-center justify-center">0</span>
+                    </button>
+                </nav>
+
+                <!-- Action Controls (Theme + Language + Account + Mobile Cart & Menu Toggle) -->
+                <div class="flex items-center gap-1.5 sm:gap-2.5">
+                    
+                    <!-- Theme Toggle (Light / Dark Mode) -->
+                    <button type="button" onclick="toggleTheme()" id="theme-toggle-btn" aria-label="تغيير الإضاءة" title="تغيير الإضاءة"
+                            class="cursor-pointer w-10 h-10 sm:w-11 sm:h-11 rounded-xl bg-brand-sand dark:bg-white/10 hover:bg-brand-gold/20 dark:hover:bg-white/20 active:scale-95 text-brand-dark dark:text-brand-gold flex items-center justify-center transition-all border border-gray-200 dark:border-white/10">
+                        <i id="theme-icon" class="fa-solid fa-sun text-base sm:text-lg"></i>
+                    </button>
+
+                    <!-- Language Switcher (AR / EN) -->
+                    <button type="button" onclick="toggleLanguage()" id="lang-toggle-btn" aria-label="تبديل اللغة"
+                            class="cursor-pointer h-10 sm:h-11 px-3 rounded-xl bg-brand-sand dark:bg-white/10 hover:bg-brand-gold/20 dark:hover:bg-white/20 active:scale-95 text-brand-dark dark:text-white font-heading font-extrabold text-xs sm:text-sm flex items-center gap-1.5 transition-all border border-gray-200 dark:border-white/10">
+                        <i class="fa-solid fa-globe text-amber-700 dark:text-brand-gold"></i>
+                        <span id="lang-label">EN</span>
+                    </button>
+
+                    <!-- Customer Account & Orders Button -->
+                    <button type="button" onclick="toggleAccountModal()" aria-label="حسابي وطلباتي"
+                            class="cursor-pointer relative h-10 sm:h-11 px-3 sm:px-3.5 rounded-xl bg-brand-sand dark:bg-white/10 hover:bg-brand-gold/20 dark:hover:bg-white/20 active:scale-95 text-brand-dark dark:text-white font-heading font-bold text-xs sm:text-sm flex items-center gap-2 transition-all border border-gray-200 dark:border-white/10">
+                        <i class="fa-regular fa-user text-amber-700 dark:text-brand-gold text-base"></i>
+                        <span data-i18n="navAccount" class="hidden lg:inline">حسابي</span>
+                        <span id="orders-badge" class="w-5 h-5 rounded-full bg-emerald-600 text-white text-[11px] font-extrabold flex items-center justify-center shadow">1</span>
+                    </button>
+
+                    <!-- Mobile Quick Clickable Cart Option in Top Bar -->
+                    <button type="button" id="mobile-cart-trigger-btn" onclick="toggleCart()" aria-label="سلة الطلبات"
+                            class="md:hidden cursor-pointer h-10 px-3 rounded-xl bg-gradient-to-r from-amber-500 to-brand-gold hover:from-amber-400 hover:to-yellow-300 active:scale-95 text-brand-dark font-heading font-extrabold text-xs flex items-center gap-1.5 shadow-md shadow-amber-500/25 border border-amber-600/30 transition-all">
+                        <i class="fa-solid fa-cart-shopping text-sm"></i>
+                        <span data-i18n="navCart">السلة</span>
+                        <span id="mobile-cart-badge" class="min-w-[18px] h-[18px] px-1 rounded-full bg-brand-dark text-brand-gold text-[10px] font-black inline-flex items-center justify-center">0</span>
+                    </button>
+
+                    <!-- Mobile Menu Toggle -->
+                    <button type="button" id="mobile-menu-btn" onclick="toggleMobileMenu()" aria-label="القائمة"
+                            class="md:hidden cursor-pointer w-10 h-10 sm:w-11 sm:h-11 rounded-xl bg-brand-sand dark:bg-white/10 active:scale-95 text-brand-dark dark:text-white flex items-center justify-center border border-gray-200 dark:border-white/10">
+                        <i class="fa-solid fa-bars text-lg"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobile Dropdown Drawer -->
+        <div id="mobile-menu" class="hidden md:hidden bg-white dark:bg-brand-charcoal border-t border-gray-200 dark:border-white/10 px-4 pt-3 pb-6 space-y-2 shadow-2xl">
+            <a href="#home" onclick="toggleMobileMenu()" data-i18n="navHome" class="block px-4 py-3 rounded-xl text-amber-700 dark:text-brand-gold font-bold bg-brand-cream dark:bg-white/5">الرئيسية</a>
+            <a href="#about" onclick="toggleMobileMenu()" data-i18n="navAbout" class="block px-4 py-3 rounded-xl text-gray-700 dark:text-gray-200 hover:bg-brand-cream dark:hover:bg-white/5">قصتنا ولماذا أصالة</a>
+            <a href="#menu" onclick="toggleMobileMenu()" data-i18n="navMenu" class="block px-4 py-3 rounded-xl text-gray-700 dark:text-gray-200 hover:bg-brand-cream dark:hover:bg-white/5">قائمة الطعام الكاملة</a>
+            <a href="#offers" onclick="toggleMobileMenu()" data-i18n="navOffers" class="block px-4 py-3 rounded-xl text-gray-700 dark:text-gray-200 hover:bg-brand-cream dark:hover:bg-white/5">العروض والباقات</a>
+            <a href="#reservation" onclick="toggleMobileMenu()" data-i18n="navReserve" class="block px-4 py-3 rounded-xl text-gray-700 dark:text-gray-200 hover:bg-brand-cream dark:hover:bg-white/5">حجز طاولة</a>
+            <button type="button" onclick="toggleMobileMenu(); toggleCart();" class="w-full flex items-center justify-between px-4 py-3 rounded-xl bg-brand-gold/20 text-amber-900 dark:text-brand-gold font-heading font-extrabold text-sm">
+                <span class="flex items-center gap-2">
+                    <i class="fa-solid fa-cart-shopping"></i>
+                    <span data-i18n="navCart">السلة</span>
+                </span>
+                <span id="drawer-cart-badge" class="px-2 py-0.5 rounded-full bg-brand-dark text-brand-gold text-xs font-black">0</span>
+            </button>
+            <div class="pt-2 grid grid-cols-2 gap-2">
+                <button onclick="toggleMobileMenu(); toggleAccountModal();" class="flex items-center justify-center gap-2 bg-brand-dark dark:bg-white/10 text-brand-gold dark:text-white font-heading font-bold py-3 rounded-xl text-sm">
+                    <i class="fa-regular fa-user"></i>
+                    <span data-i18n="myOrdersBtn">سجل طلباتي</span>
+                </button>
+                <a href="https://wa.me/201094891522" target="_blank" rel="noopener" class="flex items-center justify-center gap-2 bg-emerald-600 text-white font-heading font-bold py-3 rounded-xl text-sm">
+                    <i class="fa-brands fa-whatsapp text-lg"></i>
+                    <span data-i18n="whatsappBtn">واتساب</span>
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- ==================== HERO SECTION ==================== -->
+    <section id="home" class="relative min-h-screen flex items-center pt-20 overflow-hidden bg-brand-cream dark:bg-brand-dark">
+        <!-- Background Image with Adaptive Theme Overlay -->
+        <div class="absolute inset-0 z-0">
+            <img src="https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&w=1920&q=80" 
+                 onerror="this.src='https://placehold.co/1920x1080/121212/D4AF37?text=Asala+Fine+Dining'"
+                 alt="Asala Fine Dining" 
+                 class="w-full h-full object-cover object-center scale-105 opacity-20 dark:opacity-45 transition-opacity duration-500">
+            <div class="absolute inset-0 bg-gradient-to-t from-brand-cream via-brand-cream/85 to-brand-cream/70 dark:from-brand-dark dark:via-brand-dark/80 dark:to-brand-dark/55"></div>
+        </div>
+
+        <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 lg:py-24 w-full">
+            <div class="grid lg:grid-cols-12 gap-12 items-center">
+                
+                <!-- Hero Text Content -->
+                <div class="lg:col-span-7 text-center lg:text-start space-y-6">
+                    <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-amber-500/15 dark:bg-brand-gold/15 border border-amber-500/30 dark:border-brand-gold/30 text-amber-800 dark:text-brand-gold text-xs sm:text-sm font-bold">
+                        <i class="fa-solid fa-star text-xs"></i>
+                        <span data-i18n="heroBadge">حاصل على تقييم 4.9 من أكثر من 2,500 زائر</span>
+                    </div>
+
+                    <h1 data-i18n="heroTitle" class="font-heading font-black text-4xl sm:text-5xl lg:text-6xl text-brand-dark dark:text-white leading-tight">
+                        نكهات أصيلة تُروى في <span class="text-transparent bg-clip-text bg-gradient-to-l from-amber-600 to-brand-gold">كل لقمة</span>
+                    </h1>
+
+                    <p data-i18n="heroSubtitle" class="text-gray-600 dark:text-gray-300 text-base sm:text-xl max-w-2xl mx-auto lg:mx-0 leading-relaxed">
+                        في مطعم <strong class="text-brand-dark dark:text-white">أصالة</strong>، نمزج عراقة المطبخ الشرقي بلمسات الطهي العالمي الحديث، لنقدم لك تجربة طعام استثنائية بمكونات طازجة تُحضّر يومياً بشغف وإتقان.
+                    </p>
+
+                    <!-- Dual CTA Buttons -->
+                    <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4 pt-2">
+                        <a href="#menu" class="w-full sm:w-auto px-8 py-4 rounded-2xl bg-brand-gold hover:bg-brand-goldHover text-brand-dark font-heading font-extrabold text-base shadow-xl shadow-brand-gold/25 transition-all flex items-center justify-center gap-3">
+                            <span data-i18n="heroCtaMenu">استكشف قائمة الطعام</span>
+                            <i class="fa-solid fa-utensils"></i>
+                        </a>
+                        <a href="#reservation" class="w-full sm:w-auto px-8 py-4 rounded-2xl bg-brand-dark dark:bg-white/10 hover:opacity-90 dark:hover:bg-white/20 backdrop-blur-md text-white border border-brand-dark dark:border-white/20 font-heading font-bold text-base transition-all flex items-center justify-center gap-3">
+                            <i class="fa-regular fa-calendar-check text-brand-gold"></i>
+                            <span data-i18n="heroCtaReserve">احجز طاولتك الآن</span>
+                        </a>
+                    </div>
+
+                    <!-- Quick Trust Metrics -->
+                    <div class="grid grid-cols-3 gap-4 pt-8 border-t border-gray-200 dark:border-white/10 max-w-lg mx-auto lg:mx-0">
+                        <div>
+                            <div class="font-heading font-extrabold text-2xl sm:text-3xl text-amber-700 dark:text-brand-gold">+15</div>
+                            <div data-i18n="statExp" class="text-xs sm:text-sm text-gray-500 dark:text-gray-400">عاماً من الخبرة</div>
+                        </div>
+                        <div>
+                            <div class="font-heading font-extrabold text-2xl sm:text-3xl text-amber-700 dark:text-brand-gold">+65</div>
+                            <div data-i18n="statDishes" class="text-xs sm:text-sm text-gray-500 dark:text-gray-400">طبقاً ومشروباً</div>
+                        </div>
+                        <div>
+                            <div data-i18n="statTimeVal" class="font-heading font-extrabold text-2xl sm:text-3xl text-amber-700 dark:text-brand-gold">30 د</div>
+                            <div data-i18n="statTime" class="text-xs sm:text-sm text-gray-500 dark:text-gray-400">توصيل ساخن وسريع</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Hero Featured Dish Card -->
+                <div class="lg:col-span-5 hidden sm:block">
+                    <div class="relative mx-auto max-w-md">
+                        <div class="absolute -inset-3 rounded-3xl bg-gradient-to-tr from-brand-gold/30 to-transparent blur-xl"></div>
+                        <div class="relative bg-white/95 dark:bg-brand-charcoal/95 backdrop-blur-xl border border-gray-200 dark:border-white/15 rounded-3xl p-5 shadow-2xl animate-float">
+                            <div class="relative rounded-2xl overflow-hidden h-72">
+                                <img src="https://images.unsplash.com/photo-1555939594-58d7cb561ad1?auto=format&fit=crop&w=800&q=80" 
+                                     onerror="this.src='https://placehold.co/600x400/1C1C1E/D4AF37?text=Chef+Special'"
+                                     alt="Chef Special" class="w-full h-full object-cover">
+                                <span data-i18n="heroCardBadge" class="absolute top-3 start-3 bg-brand-gold text-brand-dark text-xs font-extrabold px-3 py-1.5 rounded-full shadow">
+                                    الأكثر طلباً اليوم
+                                </span>
+                            </div>
+                            <div class="pt-5 flex items-center justify-between gap-4">
+                                <div>
+                                    <h3 data-i18n="heroCardTitle" class="font-heading font-bold text-xl text-brand-dark dark:text-white">مشويات أصالة الملكية</h3>
+                                    <p data-i18n="heroCardDesc" class="text-gray-500 dark:text-gray-400 text-sm mt-1">تشكيلة مختارة على الفحم مع أرز بالزعفران</p>
+                                </div>
+                                <div class="text-end shrink-0">
+                                    <span class="font-heading font-extrabold text-2xl text-amber-700 dark:text-brand-gold block">95 <span data-i18n="currency">ج.م</span></span>
+                                    <button onclick="addToCart(1)" data-i18n="heroCardBtn" class="mt-1.5 text-xs bg-brand-dark dark:bg-white/10 hover:bg-brand-gold text-white hover:text-brand-dark px-3.5 py-2 rounded-xl transition-colors font-bold">
+                                        + أضف للطلب
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== ABOUT US & FEATURES ==================== -->
+    <section id="about" class="py-20 lg:py-28 bg-brand-sand/50 dark:bg-brand-charcoal/50 bg-arabesque">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid lg:grid-cols-12 gap-12 items-center">
+                
+                <!-- Images Collage -->
+                <div class="lg:col-span-6 grid grid-cols-2 gap-4">
+                    <div class="space-y-4">
+                        <img src="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=600&q=80" 
+                             onerror="this.src='https://placehold.co/400x500/F2EDE4/1C1C1E?text=Restaurant+Interior'"
+                             alt="Restaurant Interior" 
+                             class="w-full h-64 sm:h-72 object-cover rounded-3xl shadow-lg">
+                        <div class="bg-brand-dark dark:bg-brand-cardDark text-white p-6 rounded-3xl shadow-lg border border-white/5">
+                            <div class="flex items-center gap-3 mb-2">
+                                <i class="fa-solid fa-award text-brand-gold text-2xl"></i>
+                                <span data-i18n="aboutBox1Title" class="font-heading font-bold text-lg">جودة معتمدة</span>
+                            </div>
+                            <p data-i18n="aboutBox1Desc" class="text-gray-400 text-sm leading-relaxed">نستخدم لحوماً طازجة 100% وخضروات عضوية تُقطف يومياً من مزارعنا المحلية.</p>
+                        </div>
+                    </div>
+                    <div class="space-y-4 pt-8">
+                        <div class="bg-brand-gold text-brand-dark p-6 rounded-3xl shadow-lg">
+                            <span class="font-heading font-black text-3xl block">100%</span>
+                            <span data-i18n="aboutBox2Title" class="font-heading font-bold text-base">حلال وطازج يومياً</span>
+                            <p data-i18n="aboutBox2Desc" class="text-brand-dark/80 text-xs mt-1">معايير نظافة وسلامة غذائية عالمية</p>
+                        </div>
+                        <img src="https://images.unsplash.com/photo-1577219491135-ce391730fb2c?auto=format&fit=crop&w=600&q=80" 
+                             onerror="this.src='https://placehold.co/400x500/F2EDE4/1C1C1E?text=Master+Chef'"
+                             alt="Master Chef" 
+                             class="w-full h-64 sm:h-72 object-cover rounded-3xl shadow-lg">
+                    </div>
+                </div>
+
+                <!-- Story & Key Pillars -->
+                <div class="lg:col-span-6 space-y-6">
+                    <span data-i18n="aboutBadge" class="inline-block text-amber-800 dark:text-brand-gold font-heading font-bold text-sm tracking-wider bg-brand-gold/15 px-4 py-1.5 rounded-full">
+                        قصتنا وفلسفتنا
+                    </span>
+                    <h2 data-i18n="aboutTitle" class="font-heading font-extrabold text-3xl sm:text-4xl text-brand-dark dark:text-white leading-snug">
+                        أكثر من مجرد مطعم.. نحن نصنع <span class="text-amber-700 dark:text-brand-gold">ذكريات لا تُنسى</span> حول المائدة
+                    </h2>
+                    <p data-i18n="aboutDesc" class="text-gray-600 dark:text-gray-300 text-base sm:text-lg leading-relaxed">
+                        تأسس مطعم <strong>أصالة</strong> برؤية واضحة: الارتقاء بالمأكولات الشرقية الكلاسيكية وتقديمها بأسلوب عصري فاخر يناسب العائلات ورجال الأعمال وعشاق التذوق الرفيع. يقود مطبخنا نخبة من أمهر الطهاة الحائزين على جوائز إقليمية.
+                    </p>
+
+                    <!-- 4 Feature Boxes -->
+                    <div class="grid sm:grid-cols-2 gap-4 pt-2">
+                        <div class="bg-white dark:bg-brand-cardDark p-5 rounded-2xl shadow-sm border border-gray-100 dark:border-white/5 flex items-start gap-4">
+                            <div class="w-12 h-12 rounded-xl bg-amber-50 dark:bg-brand-gold/10 text-amber-600 dark:text-brand-gold flex items-center justify-center shrink-0">
+                                <i class="fa-solid fa-leaf text-xl"></i>
+                            </div>
+                            <div>
+                                <h4 data-i18n="feat1Title" class="font-heading font-bold text-brand-dark dark:text-white">مكونات طازجة يومياً</h4>
+                                <p data-i18n="feat1Desc" class="text-gray-500 dark:text-gray-400 text-sm mt-1">لا نستخدم أي مواد حافظة أو مجمدات.</p>
+                            </div>
+                        </div>
+
+                        <div class="bg-white dark:bg-brand-cardDark p-5 rounded-2xl shadow-sm border border-gray-100 dark:border-white/5 flex items-start gap-4">
+                            <div class="w-12 h-12 rounded-xl bg-amber-50 dark:bg-brand-gold/10 text-amber-600 dark:text-brand-gold flex items-center justify-center shrink-0">
+                                <i class="fa-solid fa-fire-burner text-xl"></i>
+                            </div>
+                            <div>
+                                <h4 data-i18n="feat2Title" class="font-heading font-bold text-brand-dark dark:text-white">طهي حي على الفحم</h4>
+                                <p data-i18n="feat2Desc" class="text-gray-500 dark:text-gray-400 text-sm mt-1">تتبيلات سرية خاصة ونكهة شواء أصيلة.</p>
+                            </div>
+                        </div>
+
+                        <div class="bg-white dark:bg-brand-cardDark p-5 rounded-2xl shadow-sm border border-gray-100 dark:border-white/5 flex items-start gap-4">
+                            <div class="w-12 h-12 rounded-xl bg-amber-50 dark:bg-brand-gold/10 text-amber-600 dark:text-brand-gold flex items-center justify-center shrink-0">
+                                <i class="fa-solid fa-couch text-xl"></i>
+                            </div>
+                            <div>
+                                <h4 data-i18n="feat3Title" class="font-heading font-bold text-brand-dark dark:text-white">جلسات عائلية خاصة</h4>
+                                <p data-i18n="feat3Desc" class="text-gray-500 dark:text-gray-400 text-sm mt-1">أقسام مستقلة للعائلات وتراس خارجي هادئ.</p>
+                            </div>
+                        </div>
+
+                        <div class="bg-white dark:bg-brand-cardDark p-5 rounded-2xl shadow-sm border border-gray-100 dark:border-white/5 flex items-start gap-4">
+                            <div class="w-12 h-12 rounded-xl bg-amber-50 dark:bg-brand-gold/10 text-amber-600 dark:text-brand-gold flex items-center justify-center shrink-0">
+                                <i class="fa-solid fa-motorcycle text-xl"></i>
+                            </div>
+                            <div>
+                                <h4 data-i18n="feat4Title" class="font-heading font-bold text-brand-dark dark:text-white">تغليف حراري وتوصيل سريع</h4>
+                                <p data-i18n="feat4Desc" class="text-gray-500 dark:text-gray-400 text-sm mt-1">يصلك الطعام ساخناً وكأنه خرج للتو من الفرن.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== INTERACTIVE MENU SECTION ==================== -->
+    <section id="menu" class="py-20 lg:py-28 bg-white dark:bg-brand-dark">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            
+            <!-- Section Header -->
+            <div class="text-center max-w-3xl mx-auto space-y-4 mb-12">
+                <span data-i18n="menuBadge" class="inline-block text-brand-gold font-heading font-bold text-sm bg-brand-dark dark:bg-brand-cardDark px-4 py-1.5 rounded-full border border-brand-gold/20">
+                    قائمة الطعام المختارة
+                </span>
+                <h2 data-i18n="menuTitle" class="font-heading font-extrabold text-3xl sm:text-4xl lg:text-5xl text-brand-dark dark:text-white">
+                    اكتشف أطباقنا الشهية
+                </h2>
+                <p data-i18n="menuSubtitle" class="text-gray-600 dark:text-gray-400 text-base sm:text-lg">
+                    اختر من بين تشكيلة واسعة من المقبلات الساخنة والباردة، المشويات الفاخرة، الأطباق الرئيسية، والحلويات الشرقية المحضرة بحب.
+                </p>
+            </div>
+
+            <!-- Filter Tabs & Search Bar -->
+            <div class="flex flex-col lg:flex-row items-center justify-between gap-4 mb-10 bg-brand-cream dark:bg-brand-cardDark p-4 rounded-3xl border border-gray-200/70 dark:border-white/10">
+                <!-- Category Buttons -->
+                <div id="category-tabs" class="flex items-center gap-2 overflow-x-auto w-full lg:w-auto pb-2 lg:pb-0 no-scrollbar">
+                    <button onclick="filterMenu('all')" data-cat="all" data-i18n="catAll" class="menu-tab active px-5 py-2.5 rounded-xl font-heading font-bold text-sm whitespace-nowrap transition-all bg-brand-dark dark:bg-brand-gold text-brand-gold dark:text-brand-dark shadow">
+                        الكل
+                    </button>
+                    <button onclick="filterMenu('appetizers')" data-cat="appetizers" data-i18n="catAppetizers" class="menu-tab px-5 py-2.5 rounded-xl font-heading font-bold text-sm whitespace-nowrap transition-all text-gray-600 dark:text-gray-300 hover:bg-white dark:hover:bg-white/10">
+                        المقبلات
+                    </button>
+                    <button onclick="filterMenu('grills')" data-cat="grills" data-i18n="catGrills" class="menu-tab px-5 py-2.5 rounded-xl font-heading font-bold text-sm whitespace-nowrap transition-all text-gray-600 dark:text-gray-300 hover:bg-white dark:hover:bg-white/10">
+                        المشويات
+                    </button>
+                    <button onclick="filterMenu('mains')" data-cat="mains" data-i18n="catMains" class="menu-tab px-5 py-2.5 rounded-xl font-heading font-bold text-sm whitespace-nowrap transition-all text-gray-600 dark:text-gray-300 hover:bg-white dark:hover:bg-white/10">
+                        الأطباق الرئيسية
+                    </button>
+                    <button onclick="filterMenu('desserts')" data-cat="desserts" data-i18n="catDesserts" class="menu-tab px-5 py-2.5 rounded-xl font-heading font-bold text-sm whitespace-nowrap transition-all text-gray-600 dark:text-gray-300 hover:bg-white dark:hover:bg-white/10">
+                        الحلويات
+                    </button>
+                    <button onclick="filterMenu('drinks')" data-cat="drinks" data-i18n="catDrinks" class="menu-tab px-5 py-2.5 rounded-xl font-heading font-bold text-sm whitespace-nowrap transition-all text-gray-600 dark:text-gray-300 hover:bg-white dark:hover:bg-white/10">
+                        المشروبات
+                    </button>
+                </div>
+
+                <!-- Search Input -->
+                <div class="relative w-full lg:w-80">
+                    <input type="text" id="menu-search" onkeyup="searchMenu()" data-i18n-placeholder="searchPlaceholder" placeholder="ابحث عن طبق (مثال: كباب، كنافة...)" 
+                           class="w-full ps-11 pe-4 py-3 rounded-xl bg-white dark:bg-brand-dark border border-gray-200 dark:border-white/10 text-sm text-brand-dark dark:text-white focus:outline-none focus:border-brand-gold focus:ring-2 focus:ring-brand-gold/20">
+                    <i class="fa-solid fa-magnifying-glass absolute start-4 top-1/2 -translate-y-1/2 text-gray-400"></i>
+                </div>
+            </div>
+
+            <!-- Menu Grid Container -->
+            <div id="menu-grid" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-8">
+                <!-- Items rendered dynamically via JS -->
+            </div>
+
+            <!-- Empty Search State -->
+            <div id="menu-empty" class="hidden text-center py-16">
+                <i class="fa-solid fa-plate-wheat text-5xl text-gray-300 dark:text-gray-600 mb-4"></i>
+                <h3 data-i18n="emptySearchTitle" class="font-heading font-bold text-xl text-gray-700 dark:text-gray-300">لم نجد أطباقاً مطابقة لبحثك</h3>
+                <p data-i18n="emptySearchDesc" class="text-gray-500 text-sm mt-1">جرب البحث بكلمة أخرى أو تصفح جميع الأقسام.</p>
+                <button onclick="resetFilters()" data-i18n="resetFilterBtn" class="mt-4 px-6 py-2.5 rounded-xl bg-brand-dark dark:bg-brand-gold text-brand-gold dark:text-brand-dark font-bold text-sm">عرض كل القائمة</button>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- ==================== SPECIAL OFFERS / CHEF'S COMBOS ==================== -->
+    <section id="offers" class="py-20 bg-brand-sand/60 dark:bg-brand-charcoal relative overflow-hidden border-y border-gray-200/70 dark:border-white/5">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="flex flex-col md:flex-row md:items-end justify-between mb-12 gap-4">
+                <div>
+                    <span data-i18n="offersBadge" class="text-amber-700 dark:text-brand-gold font-heading font-bold text-sm tracking-wider">عروض حصرية لفترة محدودة</span>
+                    <h2 data-i18n="offersTitle" class="font-heading font-extrabold text-3xl sm:text-4xl mt-2 text-brand-dark dark:text-white">باقات العائلة وعروض الشيف</h2>
+                </div>
+                <p data-i18n="offersDesc" class="text-gray-600 dark:text-gray-400 max-w-md text-sm sm:text-base">استمتع بوجبات متكاملة بأسعار استثنائية مصممة للمشاركة مع العائلة والأصدقاء.</p>
+            </div>
+
+            <div class="grid md:grid-cols-2 gap-8">
+                <!-- Offer Card 1 -->
+                <div class="bg-white dark:bg-brand-cardDark border border-gray-200/80 dark:border-white/10 rounded-3xl p-6 sm:p-8 flex flex-col sm:flex-row gap-6 items-center hover:border-brand-gold/60 transition-all group shadow-sm">
+                    <img src="https://images.unsplash.com/photo-1529006557810-274b9b2fc783?auto=format&fit=crop&w=500&q=80" 
+                         onerror="this.src='https://placehold.co/300x300/121212/D4AF37?text=Family+Feast'"
+                         alt="Family Feast" 
+                         class="w-full sm:w-44 h-44 object-cover rounded-2xl shrink-0 group-hover:scale-105 transition-transform">
+                    <div class="space-y-3 flex-1">
+                        <div data-i18n="offer1Badge" class="inline-block bg-red-500/15 text-red-600 dark:text-red-400 text-xs font-bold px-3 py-1 rounded-full">خصم 25%</div>
+                        <h3 data-i18n="offer1Title" class="font-heading font-bold text-2xl text-brand-dark dark:text-white">وليمة العائلة الكبرى (4 أشخاص)</h3>
+                        <p data-i18n="offer1Desc" class="text-gray-600 dark:text-gray-400 text-sm leading-relaxed">كيلو مشويات مشكلة + 4 مقبلات باردة + أرز بالزعفران + 4 مشروبات غازية + طبق كنافة عائلي.</p>
+                        <div class="flex items-center justify-between pt-2 gap-2">
+                            <div>
+                                <span class="font-heading font-extrabold text-2xl text-amber-700 dark:text-brand-gold">210 <span data-i18n="currency">ج.م</span></span>
+                                <span class="text-gray-400 line-through text-sm ms-2">280</span>
+                            </div>
+                            <div class="flex items-center gap-2">
+                                <button onclick="orderDirectWhatsApp('offer1')" 
+                                        class="px-3.5 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-heading font-bold text-sm transition-colors flex items-center gap-1.5">
+                                    <i class="fa-brands fa-whatsapp text-base"></i>
+                                    <span data-i18n="whatsappBtn" class="hidden sm:inline">واتساب</span>
+                                </button>
+                                <button onclick="addOfferToCart('offer1')" data-i18n="addToCartBtn"
+                                        class="px-4 py-2.5 rounded-xl bg-brand-gold hover:bg-brand-goldHover text-brand-dark font-heading font-bold text-sm transition-colors">
+                                    أضف للسلة
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Offer Card 2 -->
+                <div class="bg-white dark:bg-brand-cardDark border border-gray-200/80 dark:border-white/10 rounded-3xl p-6 sm:p-8 flex flex-col sm:flex-row gap-6 items-center hover:border-brand-gold/60 transition-all group shadow-sm">
+                    <img src="https://images.unsplash.com/photo-1504674900247-0877df9cc836?auto=format&fit=crop&w=500&q=80" 
+                         onerror="this.src='https://placehold.co/300x300/121212/D4AF37?text=Lunch+Combo'"
+                         alt="Lunch Combo" 
+                         class="w-full sm:w-44 h-44 object-cover rounded-2xl shrink-0 group-hover:scale-105 transition-transform">
+                    <div class="space-y-3 flex-1">
+                        <div data-i18n="offer2Badge" class="inline-block bg-brand-gold/20 text-amber-800 dark:text-brand-gold text-xs font-bold px-3 py-1 rounded-full">عرض الغداء اليومي</div>
+                        <h3 data-i18n="offer2Title" class="font-heading font-bold text-2xl text-brand-dark dark:text-white">وجبة الغداء المتكاملة</h3>
+                        <p data-i18n="offer2Desc" class="text-gray-600 dark:text-gray-400 text-sm leading-relaxed">طبق رئيسي من اختيارك + شوربة اليوم + سلطة فتوش طازجة + عصير طازج من اختيارك (من 12 ظهراً حتى 4 عصراً).</p>
+                        <div class="flex items-center justify-between pt-2 gap-2">
+                            <div>
+                                <span class="font-heading font-extrabold text-2xl text-amber-700 dark:text-brand-gold">65 <span data-i18n="currency">ج.م</span></span>
+                                <span class="text-gray-400 line-through text-sm ms-2">90</span>
+                            </div>
+                            <div class="flex items-center gap-2">
+                                <button onclick="orderDirectWhatsApp('offer2')" 
+                                        class="px-3.5 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-heading font-bold text-sm transition-colors flex items-center gap-1.5">
+                                    <i class="fa-brands fa-whatsapp text-base"></i>
+                                    <span data-i18n="whatsappBtn" class="hidden sm:inline">واتساب</span>
+                                </button>
+                                <button onclick="addOfferToCart('offer2')" data-i18n="addToCartBtn"
+                                        class="px-4 py-2.5 rounded-xl bg-brand-gold hover:bg-brand-goldHover text-brand-dark font-heading font-bold text-sm transition-colors">
+                                    أضف للسلة
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== TABLE RESERVATION SECTION ==================== -->
+    <section id="reservation" class="py-20 lg:py-28 bg-brand-cream dark:bg-brand-dark">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="bg-white dark:bg-brand-cardDark rounded-3xl shadow-xl overflow-hidden border border-gray-200/80 dark:border-white/10 grid lg:grid-cols-12">
+                
+                <!-- Left Info Panel -->
+                <div class="lg:col-span-5 bg-brand-dark text-white p-8 sm:p-12 flex flex-col justify-between relative overflow-hidden">
+                    <div class="relative z-10 space-y-6">
+                        <span data-i18n="resBadge" class="inline-block px-3 py-1 rounded-full bg-brand-gold/20 text-brand-gold text-xs font-bold">
+                            حجز فوري ومؤكد
+                        </span>
+                        <h2 data-i18n="resTitle" class="font-heading font-extrabold text-3xl sm:text-4xl leading-snug">
+                            احجز طاولتك واستمتع بأجواء لا مثيل لها
+                        </h2>
+                        <p data-i18n="resDesc" class="text-gray-400 text-sm sm:text-base leading-relaxed">
+                            سواء كنت تخطط لعشاء رومانسي، تجمع عائلي دافئ، أو غداء عمل رسمي، فريقنا جاهز لتجهيز طاولتك المثالية.
+                        </p>
+
+                        <div class="space-y-4 pt-4 border-t border-white/10 text-sm">
+                            <div class="flex items-center gap-3">
+                                <i class="fa-brands fa-whatsapp text-emerald-400 text-2xl"></i>
+                                <div>
+                                    <span data-i18n="resDirectLabel" class="text-gray-400 block text-xs">للحجوزات الفورية عبر واتساب أو الهاتف</span>
+                                    <a href="https://wa.me/201094891522" target="_blank" rel="noopener" class="font-bold text-base text-white hover:text-brand-gold transition-colors" dir="ltr">01094891522</a>
+                                </div>
+                            </div>
+                            <div class="flex items-center gap-3">
+                                <i class="fa-solid fa-clock text-brand-gold text-lg"></i>
+                                <div>
+                                    <span data-i18n="resHoursLabel" class="text-gray-400 block text-xs">مواعيد استقبال الضيوف</span>
+                                    <span data-i18n="resHoursVal" class="font-bold">يومياً من 12:00 ظهراً حتى 1:00 صباحاً</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="relative z-10 mt-8 p-4 rounded-2xl bg-white/5 border border-white/10 text-xs text-gray-300">
+                        <i class="fa-solid fa-circle-info text-brand-gold me-1"></i>
+                        <span data-i18n="resVipNote">للمجموعات الكبيرة (أكثر من 12 شخصاً) أو المناسبات الخاصة، يرجى ذكر ذلك في الملاحظات لتوفير قاعة VIP.</span>
+                    </div>
+                </div>
+
+                <!-- Right Booking Form -->
+                <div class="lg:col-span-7 p-8 sm:p-12">
+                    <h3 data-i18n="resFormHeading" class="font-heading font-bold text-2xl text-brand-dark dark:text-white mb-6">بيانات الحجز</h3>
+                    <form id="reservation-form" onsubmit="handleReservation(event)" class="space-y-5">
+                        <div class="grid sm:grid-cols-2 gap-5">
+                            <div>
+                                <label data-i18n="labelName" class="block text-sm font-bold text-gray-700 dark:text-gray-300 mb-2">الاسم الكامل *</label>
+                                <input type="text" id="res-name" required data-i18n-placeholder="placeholderName" placeholder="أدخل اسمك الكريم" 
+                                       class="w-full px-4 py-3.5 rounded-xl bg-brand-cream dark:bg-brand-dark border border-gray-200 dark:border-white/10 text-brand-dark dark:text-white focus:outline-none focus:border-brand-gold">
+                            </div>
+                            <div>
+                                <label data-i18n="labelPhone" class="block text-sm font-bold text-gray-700 dark:text-gray-300 mb-2">رقم الهاتف / واتساب *</label>
+                                <input type="tel" id="res-phone" required placeholder="010XXXXXXXX" 
+                                       class="w-full px-4 py-3.5 rounded-xl bg-brand-cream dark:bg-brand-dark border border-gray-200 dark:border-white/10 text-brand-dark dark:text-white focus:outline-none focus:border-brand-gold text-start" dir="ltr">
+                            </div>
+                        </div>
+
+                        <div class="grid sm:grid-cols-3 gap-5">
+                            <div>
+                                <label data-i18n="labelDate" class="block text-sm font-bold text-gray-700 dark:text-gray-300 mb-2">التاريخ *</label>
+                                <input type="date" id="res-date" required 
+                                       class="w-full px-4 py-3.5 rounded-xl bg-brand-cream dark:bg-brand-dark border border-gray-200 dark:border-white/10 text-brand-dark dark:text-white focus:outline-none focus:border-brand-gold">
+                            </div>
+                            <div>
+                                <label data-i18n="labelTime" class="block text-sm font-bold text-gray-700 dark:text-gray-300 mb-2">الوقت *</label>
+                                <select id="res-time" required class="w-full px-4 py-3.5 rounded-xl bg-brand-cream dark:bg-brand-dark border border-gray-200 dark:border-white/10 text-brand-dark dark:text-white focus:outline-none focus:border-brand-gold">
+                                    <option value="01:00 PM">01:00 PM</option>
+                                    <option value="02:30 PM">02:30 PM</option>
+                                    <option value="05:00 PM">05:00 PM</option>
+                                    <option value="07:30 PM" selected>07:30 PM</option>
+                                    <option value="09:00 PM">09:00 PM</option>
+                                    <option value="10:30 PM">10:30 PM</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label data-i18n="labelGuests" class="block text-sm font-bold text-gray-700 dark:text-gray-300 mb-2">عدد الضيوف *</label>
+                                <select id="res-guests" class="w-full px-4 py-3.5 rounded-xl bg-brand-cream dark:bg-brand-dark border border-gray-200 dark:border-white/10 text-brand-dark dark:text-white focus:outline-none focus:border-brand-gold">
+                                    <option value="2">2</option>
+                                    <option value="4" selected>4</option>
+                                    <option value="6">6</option>
+                                    <option value="8">8</option>
+                                    <option value="10+">10+</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div>
+                            <label data-i18n="labelSeating" class="block text-sm font-bold text-gray-700 dark:text-gray-300 mb-2">تفضيل الجلسة</label>
+                            <div class="grid grid-cols-3 gap-3">
+                                <label class="cursor-pointer">
+                                    <input type="radio" name="seating" value="Indoor Hall" checked class="peer sr-only">
+                                    <div data-i18n="seatIndoor" class="text-center py-3 px-2 rounded-xl border border-gray-200 dark:border-white/10 bg-brand-cream dark:bg-brand-dark text-gray-700 dark:text-gray-300 peer-checked:bg-brand-dark dark:peer-checked:bg-brand-gold peer-checked:text-brand-gold dark:peer-checked:text-brand-dark peer-checked:border-brand-dark font-bold text-xs sm:text-sm transition-all">
+                                        الصالة الداخلية
+                                    </div>
+                                </label>
+                                <label class="cursor-pointer">
+                                    <input type="radio" name="seating" value="Family Section" class="peer sr-only">
+                                    <div data-i18n="seatFamily" class="text-center py-3 px-2 rounded-xl border border-gray-200 dark:border-white/10 bg-brand-cream dark:bg-brand-dark text-gray-700 dark:text-gray-300 peer-checked:bg-brand-dark dark:peer-checked:bg-brand-gold peer-checked:text-brand-gold dark:peer-checked:text-brand-dark peer-checked:border-brand-dark font-bold text-xs sm:text-sm transition-all">
+                                        قسم العائلات
+                                    </div>
+                                </label>
+                                <label class="cursor-pointer">
+                                    <input type="radio" name="seating" value="Outdoor Terrace" class="peer sr-only">
+                                    <div data-i18n="seatTerrace" class="text-center py-3 px-2 rounded-xl border border-gray-200 dark:border-white/10 bg-brand-cream dark:bg-brand-dark text-gray-700 dark:text-gray-300 peer-checked:bg-brand-dark dark:peer-checked:bg-brand-gold peer-checked:text-brand-gold dark:peer-checked:text-brand-dark peer-checked:border-brand-dark font-bold text-xs sm:text-sm transition-all">
+                                        التراس الخارجي
+                                    </div>
+                                </label>
+                            </div>
+                        </div>
+
+                        <div>
+                            <label data-i18n="labelNotes" class="block text-sm font-bold text-gray-700 dark:text-gray-300 mb-2">ملاحظات أو طلبات خاصة (اختياري)</label>
+                            <textarea id="res-notes" rows="2" data-i18n-placeholder="placeholderNotes" placeholder="مثال: كرسي أطفال، احتفال بيوم ميلاد..." 
+                                      class="w-full px-4 py-3 rounded-xl bg-brand-cream dark:bg-brand-dark border border-gray-200 dark:border-white/10 text-brand-dark dark:text-white focus:outline-none focus:border-brand-gold"></textarea>
+                        </div>
+
+                        <button type="submit" class="w-full py-4 rounded-2xl bg-emerald-600 hover:bg-emerald-500 text-white font-heading font-extrabold text-base shadow-lg shadow-emerald-600/25 transition-all flex items-center justify-center gap-3">
+                            <i class="fa-brands fa-whatsapp text-2xl"></i>
+                            <span data-i18n="resSubmitBtn">تأكيد وإرسال الحجز عبر واتساب</span>
+                        </button>
+                    </form>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== FOOTER ==================== -->
+    <footer id="contact" class="bg-brand-dark text-white pt-16 pb-10 border-t border-white/10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid md:grid-cols-2 lg:grid-cols-12 gap-10 pb-12 border-b border-white/10">
+                
+                <!-- Brand & Bio -->
+                <div class="lg:col-span-5 space-y-4">
+                    <div class="flex items-center gap-3">
+                        <div class="w-11 h-11 rounded-xl bg-brand-gold flex items-center justify-center text-brand-dark">
+                            <i class="fa-solid fa-utensils text-xl"></i>
+                        </div>
+                        <span data-i18n="footerBrand" class="font-heading font-extrabold text-2xl text-white">مطعم أصالة</span>
+                    </div>
+                    <p data-i18n="footerBio" class="text-gray-400 text-sm leading-relaxed">
+                        وجهتكم الأولى للمأكولات الشرقية الفاخرة والمشويات على الفحم. نجمع بين كرم الضيافة العربية وجودة المعايير العالمية.
+                    </p>
+                </div>
+
+                <!-- Working Hours -->
+                <div class="lg:col-span-3 space-y-3">
+                    <h4 data-i18n="footerHoursTitle" class="font-heading font-bold text-lg text-brand-gold">ساعات العمل</h4>
+                    <ul class="space-y-2 text-sm text-gray-300">
+                        <li class="flex justify-between">
+                            <span data-i18n="daysWeek">السبت - الأربعاء</span>
+                            <span class="font-bold text-white" dir="ltr">12 PM - 12:30 AM</span>
+                        </li>
+                        <li class="flex justify-between">
+                            <span data-i18n="daysWeekend">الخميس والجمعة</span>
+                            <span class="font-bold text-brand-gold" dir="ltr">1 PM - 2:00 AM</span>
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- Location & Contact -->
+                <div class="lg:col-span-4 space-y-3">
+                    <h4 data-i18n="footerContactTitle" class="font-heading font-bold text-lg text-brand-gold">التواصل المباشر</h4>
+                    <div class="flex flex-wrap items-center gap-2 pt-1">
+                        <a href="tel:+201094891522" class="inline-flex items-center gap-2 bg-white/10 hover:bg-white/20 px-3.5 py-2 rounded-xl text-white font-bold text-sm transition-colors">
+                            <i class="fa-solid fa-phone text-brand-gold"></i>
+                            <span dir="ltr">01094891522</span>
+                        </a>
+                        <button onclick="copyPhoneNumber()" class="inline-flex items-center gap-1.5 bg-white/10 hover:bg-brand-gold hover:text-brand-dark px-3.5 py-2 rounded-xl text-xs font-bold transition-colors">
+                            <i class="fa-regular fa-copy"></i>
+                            <span data-i18n="copyBtn">نسخ الرقم</span>
+                        </button>
+                        <a href="https://wa.me/201094891522" target="_blank" rel="noopener" class="inline-flex items-center gap-1.5 bg-emerald-600 hover:bg-emerald-500 px-3.5 py-2 rounded-xl text-white text-xs font-bold transition-colors">
+                            <i class="fa-brands fa-whatsapp text-base"></i>
+                            <span data-i18n="whatsappBtn">واتساب</span>
+                        </a>
+                    </div>
+                </div>
+
+            </div>
+
+            <div class="pt-6 text-center text-xs text-gray-500">
+                <p data-i18n="copyright">© 2026 مطعم أصالة للمأكولات الشرقية والعالمية. جميع الحقوق محفوظة.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ==================== ENHANCED SHOPPING CART & ORDER DRAWER ==================== -->
+    <div id="cart-drawer" class="fixed inset-0 z-50 hidden">
+        <!-- Backdrop -->
+        <div onclick="toggleCart()" class="absolute inset-0 bg-black/75 backdrop-blur-sm transition-opacity"></div>
+        
+        <!-- Drawer Panel -->
+        <div class="absolute inset-y-0 end-0 max-w-lg w-full bg-white dark:bg-brand-charcoal shadow-2xl flex flex-col z-10 border-s border-gray-200 dark:border-white/10">
+            
+            <!-- Cart Header -->
+            <div class="px-6 py-5 bg-brand-dark text-white flex items-center justify-between border-b border-white/10 shrink-0">
+                <div class="flex items-center gap-3">
+                    <div class="w-10 h-10 rounded-xl bg-brand-gold/20 text-brand-gold flex items-center justify-center">
+                        <i class="fa-solid fa-bag-shopping text-lg"></i>
+                    </div>
+                    <div>
+                        <h3 data-i18n="cartTitle" class="font-heading font-bold text-lg">سلة الطلبات وإتمام الشراء</h3>
+                        <span data-i18n="cartSubtitle" class="text-xs text-gray-400 block">راجع أصنافك وأكمل بيانات التوصيل</span>
+                    </div>
+                </div>
+                <button onclick="toggleCart()" class="w-9 h-9 rounded-xl bg-white/10 hover:bg-white/20 flex items-center justify-center text-white transition-colors">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+
+            <!-- Scrollable Content: Items + Enhanced Order Form -->
+            <div class="flex-1 overflow-y-auto p-5 sm:p-6 space-y-6">
+                
+                <!-- 1. Cart Items List -->
+                <div>
+                    <div class="flex items-center justify-between mb-3">
+                        <span data-i18n="step1Title" class="font-heading font-bold text-xs uppercase tracking-wider text-amber-700 dark:text-brand-gold">1. الأصناف المختارة</span>
+                        <button id="clear-cart-btn" onclick="clearCart()" data-i18n="clearCart" class="hidden text-xs text-red-500 hover:underline font-bold">إفراغ السلة</button>
+                    </div>
+                    <div id="cart-items-container" class="space-y-3">
+                        <!-- Rendered dynamically -->
+                    </div>
+                </div>
+
+                <!-- 2. Enhanced Order Details Form (Hidden when cart is empty) -->
+                <div id="cart-checkout-section" class="hidden space-y-5 pt-4 border-t border-gray-200 dark:border-white/10">
+                    
+                    <span data-i18n="step2Title" class="font-heading font-bold text-xs uppercase tracking-wider text-amber-700 dark:text-brand-gold block">2. طريقة الاستلام وبيانات العميل</span>
+
+                    <!-- Delivery vs Pickup Visual Cards -->
+                    <div class="grid grid-cols-2 gap-3">
+                        <button type="button" id="btn-delivery" onclick="setOrderType('delivery')" 
+                                class="p-3.5 rounded-2xl border-2 border-brand-gold bg-brand-gold/10 text-brand-dark dark:text-white flex items-center gap-3 transition-all text-start">
+                            <div class="w-9 h-9 rounded-xl bg-brand-gold text-brand-dark flex items-center justify-center shrink-0">
+                                <i class="fa-solid fa-motorcycle"></i>
+                            </div>
+                            <div>
+                                <span data-i18n="typeDelivery" class="font-heading font-extrabold text-xs sm:text-sm block">توصيل للمنزل</span>
+                                <span class="text-[11px] text-gray-500 dark:text-gray-400">20 <span data-i18n="currency">ج.م</span></span>
+                            </div>
+                        </button>
+
+                        <button type="button" id="btn-pickup" onclick="setOrderType('pickup')" 
+                                class="p-3.5 rounded-2xl border-2 border-gray-200 dark:border-white/10 bg-brand-cream dark:bg-brand-cardDark text-gray-600 dark:text-gray-300 flex items-center gap-3 transition-all text-start">
+                            <div class="w-9 h-9 rounded-xl bg-gray-200 dark:bg-white/10 text-gray-700 dark:text-gray-300 flex items-center justify-center shrink-0">
+                                <i class="fa-solid fa-store"></i>
+                            </div>
+                            <div>
+                                <span data-i18n="typePickup" class="font-heading font-extrabold text-xs sm:text-sm block">استلام من الفرع</span>
+                                <span data-i18n="freeLabel" class="text-[11px] text-emerald-600 dark:text-emerald-400 font-bold">مجاناً</span>
+                            </div>
+                        </button>
+                    </div>
+
+                    <!-- Modern Input Fields with Icons -->
+                    <div class="bg-brand-cream dark:bg-brand-cardDark p-4 rounded-2xl border border-gray-200/80 dark:border-white/10 space-y-3.5">
+                        <!-- Name -->
+                        <div class="relative">
+                            <i class="fa-regular fa-user absolute start-3.5 top-1/2 -translate-y-1/2 text-gray-400 text-sm"></i>
+                            <input type="text" id="order-name" data-i18n-placeholder="placeholderName" placeholder="الاسم الكامل *" 
+                                   class="w-full ps-10 pe-4 py-3 rounded-xl bg-white dark:bg-brand-dark border border-gray-200 dark:border-white/10 text-sm text-brand-dark dark:text-white focus:outline-none focus:border-brand-gold">
+                        </div>
+
+                        <!-- Phone -->
+                        <div class="relative">
+                            <i class="fa-solid fa-phone absolute start-3.5 top-1/2 -translate-y-1/2 text-gray-400 text-sm"></i>
+                            <input type="tel" id="order-phone" placeholder="010XXXXXXXX *" dir="ltr"
+                                   class="w-full ps-10 pe-4 py-3 rounded-xl bg-white dark:bg-brand-dark border border-gray-200 dark:border-white/10 text-sm text-brand-dark dark:text-white focus:outline-none focus:border-brand-gold text-start">
+                        </div>
+
+                        <!-- Address (Visible for Delivery) -->
+                        <div id="address-field-wrapper" class="relative">
+                            <i class="fa-solid fa-location-dot absolute start-3.5 top-3.5 text-amber-600 dark:text-brand-gold text-sm"></i>
+                            <textarea id="order-address" rows="2" data-i18n-placeholder="placeholderAddress" placeholder="العنوان بالتفصيل (المنطقة، الشارع، رقم العقار، الدور) *" 
+                                      class="w-full ps-10 pe-4 py-2.5 rounded-xl bg-white dark:bg-brand-dark border border-gray-200 dark:border-white/10 text-sm text-brand-dark dark:text-white focus:outline-none focus:border-brand-gold"></textarea>
+                        </div>
+
+                        <!-- Order Notes -->
+                        <div class="relative">
+                            <i class="fa-regular fa-note-sticky absolute start-3.5 top-1/2 -translate-y-1/2 text-gray-400 text-sm"></i>
+                            <input type="text" id="order-notes" data-i18n-placeholder="placeholderOrderNotes" placeholder="ملاحظات للشيف أو المندوب (اختياري)" 
+                                   class="w-full ps-10 pe-4 py-3 rounded-xl bg-white dark:bg-brand-dark border border-gray-200 dark:border-white/10 text-sm text-brand-dark dark:text-white focus:outline-none focus:border-brand-gold">
+                        </div>
+
+                        <!-- Payment Method Selector -->
+                        <div>
+                            <label data-i18n="paymentLabel" class="block text-xs font-bold text-gray-500 dark:text-gray-400 mb-2">طريقة الدفع المفضلة</label>
+                            <div class="grid grid-cols-3 gap-2">
+                                <label class="cursor-pointer">
+                                    <input type="radio" name="paymentMethod" value="Cash" checked class="peer sr-only">
+                                    <div class="text-center py-2 px-1 rounded-xl border border-gray-200 dark:border-white/10 bg-white dark:bg-brand-dark text-gray-600 dark:text-gray-300 peer-checked:border-brand-gold peer-checked:bg-brand-gold/15 peer-checked:text-brand-dark dark:peer-checked:text-brand-gold font-bold text-xs transition-all">
+                                        <i class="fa-solid fa-money-bill-wave block mb-0.5"></i>
+                                        <span data-i18n="payCash">كاش</span>
+                                    </div>
+                                </label>
+                                <label class="cursor-pointer">
+                                    <input type="radio" name="paymentMethod" value="Card" class="peer sr-only">
+                                    <div class="text-center py-2 px-1 rounded-xl border border-gray-200 dark:border-white/10 bg-white dark:bg-brand-dark text-gray-600 dark:text-gray-300 peer-checked:border-brand-gold peer-checked:bg-brand-gold/15 peer-checked:text-brand-dark dark:peer-checked:text-brand-gold font-bold text-xs transition-all">
+                                        <i class="fa-regular fa-credit-card block mb-0.5"></i>
+                                        <span data-i18n="payCard">فيزا</span>
+                                    </div>
+                                </label>
+                                <label class="cursor-pointer">
+                                    <input type="radio" name="paymentMethod" value="InstaPay" class="peer sr-only">
+                                    <div class="text-center py-2 px-1 rounded-xl border border-gray-200 dark:border-white/10 bg-white dark:bg-brand-dark text-gray-600 dark:text-gray-300 peer-checked:border-brand-gold peer-checked:bg-brand-gold/15 peer-checked:text-brand-dark dark:peer-checked:text-brand-gold font-bold text-xs transition-all">
+                                        <i class="fa-solid fa-mobile-screen-button block mb-0.5"></i>
+                                        <span>InstaPay</span>
+                                    </div>
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Financial Summary Box -->
+                    <div class="bg-brand-sand/70 dark:bg-brand-dark p-4 rounded-2xl border border-gray-200 dark:border-white/10 space-y-2 text-sm">
+                        <div class="flex justify-between text-gray-600 dark:text-gray-400">
+                            <span data-i18n="subtotalLabel">المجموع الفرعي</span>
+                            <span id="cart-subtotal" class="font-bold">0 ج.م</span>
+                        </div>
+                        <div class="flex justify-between text-gray-600 dark:text-gray-400">
+                            <span data-i18n="deliveryFeeLabel">رسوم التوصيل</span>
+                            <span id="cart-delivery-fee" class="font-bold">20 ج.م</span>
+                        </div>
+                        <div class="flex justify-between font-heading font-black text-lg text-brand-dark dark:text-white pt-2 border-t border-gray-200 dark:border-white/10">
+                            <span data-i18n="totalLabel">الإجمالي النهائي</span>
+                            <span id="cart-total" class="text-amber-700 dark:text-brand-gold">0 ج.م</span>
+                        </div>
+                    </div>
+
+                    <!-- Submit WhatsApp Order Button -->
+                    <button onclick="checkoutOrder()" class="w-full py-4 rounded-2xl bg-emerald-600 hover:bg-emerald-500 text-white font-heading font-extrabold text-sm sm:text-base shadow-xl shadow-emerald-600/25 transition-all flex items-center justify-center gap-2.5">
+                        <i class="fa-brands fa-whatsapp text-2xl"></i>
+                        <span data-i18n="checkoutSubmitBtn">تأكيد وحفظ الطلب وإرساله عبر واتساب</span>
+                    </button>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== CUSTOMER ACCOUNT & ORDER HISTORY MODAL ==================== -->
+    <div id="account-modal" class="fixed inset-0 z-50 hidden">
+        <div onclick="toggleAccountModal()" class="absolute inset-0 bg-black/75 backdrop-blur-sm"></div>
+        
+        <div class="relative z-10 min-h-screen flex items-center justify-center p-4">
+            <div class="bg-white dark:bg-brand-charcoal border border-gray-200 dark:border-white/10 rounded-3xl max-w-2xl w-full max-h-[88vh] flex flex-col overflow-hidden shadow-2xl">
+                
+                <!-- Modal Header -->
+                <div class="px-6 py-5 bg-brand-dark text-white flex items-center justify-between border-b border-white/10 shrink-0">
+                    <div class="flex items-center gap-3">
+                        <div class="w-11 h-11 rounded-full bg-brand-gold text-brand-dark font-heading font-black text-lg flex items-center justify-center">
+                            <i class="fa-solid fa-user-check"></i>
+                        </div>
+                        <div>
+                            <h3 data-i18n="accountModalTitle" class="font-heading font-bold text-lg">حسابي وسجل طلباتي</h3>
+                            <p data-i18n="accountModalSub" class="text-xs text-gray-400">تابع طلباتك السابقة وأعد الطلب بضغطة واحدة</p>
+                        </div>
+                    </div>
+                    <button onclick="toggleAccountModal()" class="w-9 h-9 rounded-xl bg-white/10 hover:bg-white/20 flex items-center justify-center text-white">
+                        <i class="fa-solid fa-xmark"></i>
+                    </button>
+                </div>
+
+                <!-- Tabs: Order History vs Profile Details -->
+                <div class="flex border-b border-gray-200 dark:border-white/10 bg-brand-cream dark:bg-brand-dark px-6 pt-3 gap-4 shrink-0">
+                    <button onclick="switchAccountTab('orders')" id="tab-btn-orders" class="pb-3 font-heading font-bold text-sm border-b-2 border-brand-gold text-amber-700 dark:text-brand-gold transition-colors">
+                        <i class="fa-solid fa-clock-rotate-left me-1.5"></i>
+                        <span data-i18n="tabOrders">سجل طلباتي</span>
+                    </button>
+                    <button onclick="switchAccountTab('profile')" id="tab-btn-profile" class="pb-3 font-heading font-bold text-sm border-b-2 border-transparent text-gray-500 hover:text-brand-dark dark:hover:text-white transition-colors">
+                        <i class="fa-regular fa-id-card me-1.5"></i>
+                        <span data-i18n="tabProfile">بياناتي المحفوظة</span>
+                    </button>
+                </div>
+
+                <!-- Tab Content Container -->
+                <div class="flex-1 overflow-y-auto p-6">
+                    
+                    <!-- Tab 1: Order History -->
+                    <div id="account-tab-orders" class="space-y-4">
+                        <!-- Rendered dynamically via JS -->
+                    </div>
+
+                    <!-- Tab 2: Saved Customer Profile -->
+                    <div id="account-tab-profile" class="hidden space-y-4">
+                        <p data-i18n="profileInfoNote" class="text-xs text-gray-500 dark:text-gray-400 bg-brand-cream dark:bg-brand-dark p-3.5 rounded-xl border border-gray-200 dark:border-white/10">
+                            احفظ بياناتك هنا ليتم تعبئتها تلقائياً في سلة الطلبات وحجز الطاولات لتوفير وقتك.
+                        </p>
+                        <form onsubmit="saveCustomerProfile(event)" class="space-y-4">
+                            <div>
+                                <label data-i18n="labelName" class="block text-xs font-bold text-gray-700 dark:text-gray-300 mb-1.5">الاسم الكامل</label>
+                                <input type="text" id="prof-name" required class="w-full px-4 py-3 rounded-xl bg-brand-cream dark:bg-brand-dark border border-gray-200 dark:border-white/10 text-sm text-brand-dark dark:text-white focus:outline-none focus:border-brand-gold">
+                            </div>
+                            <div>
+                                <label data-i18n="labelPhone" class="block text-xs font-bold text-gray-700 dark:text-gray-300 mb-1.5">رقم الهاتف / واتساب</label>
+                                <input type="tel" id="prof-phone" required dir="ltr" class="w-full px-4 py-3 rounded-xl bg-brand-cream dark:bg-brand-dark border border-gray-200 dark:border-white/10 text-sm text-brand-dark dark:text-white focus:outline-none focus:border-brand-gold text-start">
+                            </div>
+                            <div>
+                                <label data-i18n="labelAddress" class="block text-xs font-bold text-gray-700 dark:text-gray-300 mb-1.5">العنوان الافتراضي للتوصيل</label>
+                                <textarea id="prof-address" rows="2" class="w-full px-4 py-3 rounded-xl bg-brand-cream dark:bg-brand-dark border border-gray-200 dark:border-white/10 text-sm text-brand-dark dark:text-white focus:outline-none focus:border-brand-gold"></textarea>
+                            </div>
+                            <button type="submit" data-i18n="saveProfileBtn" class="w-full py-3.5 rounded-xl bg-brand-gold hover:bg-brand-goldHover text-brand-dark font-heading font-extrabold text-sm shadow-lg transition-colors">
+                                حفظ البيانات
+                            </button>
+                        </form>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== FLOATING WHATSAPP BUTTON ==================== -->
+    <a href="https://wa.me/201094891522?text=%D8%A3%D9%87%D9%84%D8%A7%D9%8B%20%D9%85%D8%B7%D8%B9%D9%85%20%D8%A3%D8%B5%D8%A7%D9%84%D8%A9%D8%8C%20%D8%A3%D9%88%D8%AF%20%D8%A7%D9%84%D8%A7%D8%B3%D8%AA%D9%81%D8%B3%D8%A7%D8%B1%20%D8%A3%D9%88%20%D8%A7%D9%84%D8%B7%D9%84%D8%A8." 
+       target="_blank" 
+       rel="noopener" 
+       aria-label="WhatsApp"
+       class="fixed bottom-6 start-6 z-40 group flex items-center gap-3">
+        <div class="relative w-14 h-14 rounded-full bg-emerald-500 hover:bg-emerald-600 text-white flex items-center justify-center shadow-2xl shadow-emerald-500/40 transition-transform transform hover:scale-110">
+            <span class="absolute inset-0 rounded-full bg-emerald-400 animate-ping opacity-30"></span>
+            <i class="fa-brands fa-whatsapp text-3xl relative z-10"></i>
+        </div>
+        <span class="hidden sm:inline-block bg-brand-dark text-white text-xs font-heading font-bold px-3.5 py-2 rounded-xl shadow-lg border border-white/10 opacity-0 group-hover:opacity-100 transition-opacity" dir="ltr">
+            WhatsApp: 01094891522
+        </span>
+    </a>
+
+    <!-- ==================== TOAST & CONFIRMATION MODAL ==================== -->
+    <div id="toast" class="fixed bottom-6 end-6 z-50 transform translate-y-24 opacity-0 transition-all duration-300 bg-brand-dark text-white px-5 py-3.5 rounded-2xl shadow-2xl border border-brand-gold/40 flex items-center gap-3">
+        <i class="fa-solid fa-circle-check text-brand-gold text-lg"></i>
+        <span id="toast-message" class="text-sm font-bold"></span>
+    </div>
+
+    <div id="confirm-modal" class="fixed inset-0 z-50 hidden bg-black/75 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="bg-white dark:bg-brand-charcoal border border-gray-200 dark:border-white/10 rounded-3xl max-w-md w-full p-8 text-center space-y-5 shadow-2xl">
+            <div class="w-16 h-16 rounded-full bg-emerald-500/15 text-emerald-500 flex items-center justify-center mx-auto text-3xl">
+                <i class="fa-brands fa-whatsapp"></i>
+            </div>
+            <h3 id="modal-title" class="font-heading font-extrabold text-2xl text-brand-dark dark:text-white"></h3>
+            <p id="modal-body" class="text-gray-600 dark:text-gray-300 text-sm leading-relaxed"></p>
+            <button onclick="closeConfirmModal()" data-i18n="modalOkBtn" class="w-full py-3.5 rounded-xl bg-brand-dark dark:bg-brand-gold text-brand-gold dark:text-brand-dark font-heading font-bold text-sm hover:opacity-90 transition-opacity">
+                حسناً، شكراً لكم
+            </button>
+        </div>
+    </div>
+
+    <!-- ==================== JAVASCRIPT LOGIC (I18N, THEME, ACCOUNT, CART, WHATSAPP) ==================== -->
+    <script>
+        const WHATSAPP_NUMBER = "201094891522";
+        const DISPLAY_PHONE = "01094891522";
+
+        // 1. Bilingual Menu Database (Arabic & English)
+        const menuItems = [
+            {
+                id: 1,
+                category: "grills",
+                price: 95,
+                rating: 4.9,
+                name: { ar: "مشويات أصالة الملكية", en: "Asala Royal Mixed Grill" },
+                tag: { ar: "الأكثر طلباً", en: "Best Seller" },
+                description: {
+                    ar: "تشكيلة فاخرة من الكباب الحلبي، الشيش طاووق، أوصال اللحم، وريش الغنم المشوية على الفحم.",
+                    en: "Luxury assortment of Aleppo kebab, shish tawook, lamb tikka, and charcoal-grilled lamb chops."
+                },
+                image: "https://images.unsplash.com/photo-1555939594-58d7cb561ad1?auto=format&fit=crop&w=600&q=80"
+            },
+            {
+                id: 2,
+                category: "appetizers",
+                price: 32,
+                rating: 4.8,
+                name: { ar: "حمص بيروتي باللحمة والصنوبر", en: "Beiruti Hummus with Meat & Pine Nuts" },
+                tag: { ar: "مقبلات ساخنة", en: "Hot Mezze" },
+                description: {
+                    ar: "حمص كريمي محضر بالطحينة الفاخرة مع قطع لحم الغنم المحمرة والصنوبر المقلي وزيت الزيتون.",
+                    en: "Creamy tahini hummus topped with sautéed lamb cubes, roasted pine nuts, and extra virgin olive oil."
+                },
+                image: "https://images.unsplash.com/photo-1577906096429-f73c2c312435?auto=format&fit=crop&w=600&q=80"
+            },
+            {
+                id: 3,
+                category: "mains",
+                price: 110,
+                rating: 5.0,
+                name: { ar: "موزات غنم مطهوة ببطء", en: "Slow-Cooked Lamb Shank" },
+                tag: { ar: "طبق الشيف", en: "Chef's Signature" },
+                description: {
+                    ar: "موزة لحم غنم مطهوة لمدة 6 ساعات مع الأعشاب العطرية، تقدم مع أرز شرقي بالمكسرات والزعفران.",
+                    en: "6-hour slow-braised lamb shank infused with aromatic herbs, served over saffron nut rice."
+                },
+                image: "https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&w=600&q=80"
+            },
+            {
+                id: 4,
+                category: "appetizers",
+                price: 26,
+                rating: 4.7,
+                name: { ar: "تبولة رمان وجوز", en: "Pomegranate & Walnut Tabbouleh" },
+                tag: { ar: "طازج", en: "Fresh" },
+                description: {
+                    ar: "بقدونس مفروم ناعم مع البرغل الأسمر، الطماطم، حبات الرمان الطازجة ودبس الرمان الأصلي.",
+                    en: "Finely chopped parsley with brown bulgur, tomatoes, fresh pomegranate seeds, and molasses."
+                },
+                image: "https://images.unsplash.com/photo-1512621776951-a57141f2eefd?auto=format&fit=crop&w=600&q=80"
+            },
+            {
+                id: 5,
+                category: "mains",
+                price: 135,
+                rating: 4.9,
+                name: { ar: "ستيك ريب آي مشوي", en: "Grilled Angus Ribeye Steak" },
+                tag: { ar: "لحم أنجوس", en: "Prime Angus" },
+                description: {
+                    ar: "قطعة ستيك ريب آي فاخرة مشوية حسب درجة الاستواء المفضلة لديك مع صلصة الفطر والخضار المشوية.",
+                    en: "Prime ribeye steak grilled to perfection, served with wild mushroom sauce and roasted vegetables."
+                },
+                image: "https://images.unsplash.com/photo-1600891964092-4316c288032e?auto=format&fit=crop&w=600&q=80"
+            },
+            {
+                id: 6,
+                category: "grills",
+                price: 68,
+                rating: 4.8,
+                name: { ar: "شيش طاووق بالثوم والليمون", en: "Garlic & Lemon Shish Tawook" },
+                tag: { ar: "مشوي", en: "Chargrilled" },
+                description: {
+                    ar: "مكعبات صدور الدجاج المتبلة باللبن والليمون والثوم المشوية على الفحم مع البطاطس المقرمشة.",
+                    en: "Marinated chicken breast skewers grilled over charcoal, served with garlic toum and crispy fries."
+                },
+                image: "https://images.unsplash.com/photo-1599487488170-d11ec9c172f0?auto=format&fit=crop&w=600&q=80"
+            },
+            {
+                id: 7,
+                category: "desserts",
+                price: 38,
+                rating: 5.0,
+                name: { ar: "كنافة نابلسية بالجبن العكاوي", en: "Nabulsi Cheese Kunafa" },
+                tag: { ar: "تُقدم ساخنة", en: "Served Hot" },
+                description: {
+                    ar: "عجينة الكنافة الذهبية المقرمشة محشوة بالجبن العكاوي الفاخر ومزينة بالفستق الحلبي والقطر.",
+                    en: "Crispy golden pastry layered with melted Akkawi cheese, crushed Aleppo pistachios, and blossom syrup."
+                },
+                image: "https://images.unsplash.com/photo-1551024601-bec78aea704b?auto=format&fit=crop&w=600&q=80"
+            },
+            {
+                id: 8,
+                category: "desserts",
+                price: 34,
+                rating: 4.8,
+                name: { ar: "أم علي بالمكسرات والقشطة", en: "Royal Om Ali with Clotted Cream" },
+                tag: { ar: "شرقي", en: "Oriental" },
+                description: {
+                    ar: "رقائق العجين المخبوزة بالحليب الطازج والقشطة البلدية واللوز المحمص والزبيب.",
+                    en: "Flaky puff pastry baked in sweet milk, topped with clotted cream, roasted almonds, and raisins."
+                },
+                image: "https://images.unsplash.com/photo-1563729784474-d77dbb933a9e?auto=format&fit=crop&w=600&q=80"
+            },
+            {
+                id: 9,
+                category: "drinks",
+                price: 24,
+                rating: 4.9,
+                name: { ar: "موهيتو رمان ونعناع طازج", en: "Fresh Pomegranate Mint Mojito" },
+                tag: { ar: "منعش", en: "Refreshing" },
+                description: {
+                    ar: "مزيج منعش من عصير الرمان الطبيعي، أوراق النعناع الطازجة، شرائح الليمون والصودا المثلجة.",
+                    en: "Refreshing blend of fresh pomegranate juice, garden mint leaves, lime wedges, and sparkling soda."
+                },
+                image: "https://images.unsplash.com/photo-1513558161293-cdaf765ed2fd?auto=format&fit=crop&w=600&q=80"
+            }
+        ];
+
+        const offersData = {
+            offer1: {
+                id: 'offer-1',
+                name: { ar: 'وليمة العائلة الكبرى (4 أشخاص)', en: 'Grand Family Feast (4 Persons)' },
+                price: 210,
+                image: 'https://images.unsplash.com/photo-1529006557810-274b9b2fc783?auto=format&fit=crop&w=500&q=80'
+            },
+            offer2: {
+                id: 'offer-2',
+                name: { ar: 'وجبة الغداء المتكاملة', en: 'Executive Lunch Combo' },
+                price: 65,
+                image: 'https://images.unsplash.com/photo-1504674900247-0877df9cc836?auto=format&fit=crop&w=500&q=80'
+            }
+        };
+
+        // 2. UI Translations Dictionary
+        const translations = {
+            ar: {
+                brandName: "أصـالـة",
+                brandTagline: "فن الضيافة والمذاق",
+                navHome: "الرئيسية",
+                navAbout: "قصتنا",
+                navMenu: "قائمة الطعام",
+                navOffers: "العروض",
+                navReserve: "حجز طاولة",
+                navContact: "تواصل معنا",
+                navAccount: "حسابي",
+                navCart: "السلة",
+                myOrdersBtn: "سجل طلباتي",
+                whatsappBtn: "واتساب",
+                currency: "ج.م",
+                heroBadge: "حاصل على تقييم 4.9 من أكثر من 2,500 زائر",
+                heroTitle: 'نكهات أصيلة تُروى في <span class="text-transparent bg-clip-text bg-gradient-to-l from-amber-600 to-brand-gold">كل لقمة</span>',
+                heroSubtitle: 'في مطعم <strong class="text-brand-dark dark:text-white">أصالة</strong>، نمزج عراقة المطبخ الشرقي بلمسات الطهي العالمي الحديث، لنقدم لك تجربة طعام استثنائية بمكونات طازجة تُحضّر يومياً بشغف وإتقان.',
+                heroCtaMenu: "استكشف قائمة الطعام",
+                heroCtaReserve: "احجز طاولتك الآن",
+                statExp: "عاماً من الخبرة",
+                statDishes: "طبقاً ومشروباً",
+                statTimeVal: "30 د",
+                statTime: "توصيل ساخن وسريع",
+                heroCardBadge: "الأكثر طلباً اليوم",
+                heroCardTitle: "مشويات أصالة الملكية",
+                heroCardDesc: "تشكيلة مختارة على الفحم مع أرز بالزعفران",
+                heroCardBtn: "+ أضف للطلب",
+                aboutBadge: "قصتنا وفلسفتنا",
+                aboutTitle: 'أكثر من مجرد مطعم.. نحن نصنع <span class="text-amber-700 dark:text-brand-gold">ذكريات لا تُنسى</span> حول المائدة',
+                aboutDesc: "تأسس مطعم أصالة برؤية واضحة: الارتقاء بالمأكولات الشرقية الكلاسيكية وتقديمها بأسلوب عصري فاخر يناسب العائلات ورجال الأعمال وعشاق التذوق الرفيع.",
+                aboutBox1Title: "جودة معتمدة",
+                aboutBox1Desc: "نستخدم لحوماً طازجة 100% وخضروات عضوية تُقطف يومياً من مزارعنا المحلية.",
+                aboutBox2Title: "حلال وطازج يومياً",
+                aboutBox2Desc: "معايير نظافة وسلامة غذائية عالمية",
+                feat1Title: "مكونات طازجة يومياً",
+                feat1Desc: "لا نستخدم أي مواد حافظة أو مجمدات.",
+                feat2Title: "طهي حي على الفحم",
+                feat2Desc: "تتبيلات سرية خاصة ونكهة شواء أصيلة.",
+                feat3Title: "جلسات عائلية خاصة",
+                feat3Desc: "أقسام مستقلة للعائلات وتراس خارجي هادئ.",
+                feat4Title: "تغليف حراري وتوصيل سريع",
+                feat4Desc: "يصلك الطعام ساخناً وكأنه خرج للتو من الفرن.",
+                menuBadge: "قائمة الطعام المختارة",
+                menuTitle: "اكتشف أطباقنا الشهية",
+                menuSubtitle: "اختر من بين تشكيلة واسعة من المقبلات الساخنة والباردة، المشويات الفاخرة، الأطباق الرئيسية، والحلويات الشرقية.",
+                catAll: "الكل",
+                catAppetizers: "المقبلات",
+                catGrills: "المشويات",
+                catMains: "الأطباق الرئيسية",
+                catDesserts: "الحلويات",
+                catDrinks: "المشروبات",
+                searchPlaceholder: "ابحث عن طبق (مثال: كباب، كنافة...)",
+                emptySearchTitle: "لم نجد أطباقاً مطابقة لبحثك",
+                emptySearchDesc: "جرب البحث بكلمة أخرى أو تصفح جميع الأقسام.",
+                resetFilterBtn: "عرض كل القائمة",
+                addToCartBtn: "أضف للسلة",
+                orderNowBtn: "اطلب الآن",
+                offersBadge: "عروض حصرية لفترة محدودة",
+                offersTitle: "باقات العائلة وعروض الشيف",
+                offersDesc: "استمتع بوجبات متكاملة بأسعار استثنائية مصممة للمشاركة مع العائلة والأصدقاء.",
+                offer1Badge: "خصم 25%",
+                offer1Title: "وليمة العائلة الكبرى (4 أشخاص)",
+                offer1Desc: "كيلو مشويات مشكلة + 4 مقبلات باردة + أرز بالزعفران + 4 مشروبات غازية + طبق كنافة عائلي.",
+                offer2Badge: "عرض الغداء اليومي",
+                offer2Title: "وجبة الغداء المتكاملة",
+                offer2Desc: "طبق رئيسي من اختيارك + شوربة اليوم + سلطة فتوش طازجة + عصير طازج من اختيارك.",
+                resBadge: "حجز فوري ومؤكد",
+                resTitle: "احجز طاولتك واستمتع بأجواء لا مثيل لها",
+                resDesc: "سواء كنت تخطط لعشاء رومانسي، تجمع عائلي دافئ، أو غداء عمل رسمي، فريقنا جاهز لتجهيز طاولتك المثالية.",
+                resDirectLabel: "للحجوزات الفورية عبر واتساب أو الهاتف",
+                resHoursLabel: "مواعيد استقبال الضيوف",
+                resHoursVal: "يومياً من 12:00 ظهراً حتى 1:00 صباحاً",
+                resVipNote: "للمجموعات الكبيرة أو المناسبات الخاصة، يرجى ذكر ذلك في الملاحظات لتوفير قاعة VIP.",
+                resFormHeading: "بيانات الحجز",
+                labelName: "الاسم الكامل *",
+                labelPhone: "رقم الهاتف / واتساب *",
+                labelDate: "التاريخ *",
+                labelTime: "الوقت *",
+                labelGuests: "عدد الضيوف *",
+                labelSeating: "تفضيل الجلسة",
+                seatIndoor: "الصالة الداخلية",
+                seatFamily: "قسم العائلات",
+                seatTerrace: "التراس الخارجي",
+                labelNotes: "ملاحظات أو طلبات خاصة (اختياري)",
+                placeholderName: "أدخل اسمك الكريم",
+                placeholderNotes: "مثال: كرسي أطفال، احتفال بيوم ميلاد...",
+                resSubmitBtn: "تأكيد وإرسال الحجز عبر واتساب",
+                footerBrand: "مطعم أصالة",
+                footerBio: "وجهتكم الأولى للمأكولات الشرقية الفاخرة والمشويات على الفحم. نجمع بين كرم الضيافة العربية وجودة المعايير العالمية.",
+                footerHoursTitle: "ساعات العمل",
+                daysWeek: "السبت - الأربعاء",
+                daysWeekend: "الخميس والجمعة",
+                footerContactTitle: "التواصل المباشر",
+                copyBtn: "نسخ الرقم",
+                copyright: "© 2026 مطعم أصالة للمأكولات الشرقية والعالمية. جميع الحقوق محفوظة.",
+                cartTitle: "سلة الطلبات وإتمام الشراء",
+                cartSubtitle: "راجع أصنافك وأكمل بيانات التوصيل",
+                step1Title: "1. الأصناف المختارة",
+                clearCart: "إفراغ السلة",
+                step2Title: "2. طريقة الاستلام وبيانات العميل",
+                typeDelivery: "توصيل للمنزل",
+                typePickup: "استلام من الفرع",
+                freeLabel: "مجاناً",
+                placeholderAddress: "العنوان بالتفصيل (المنطقة، الشارع، رقم العقار) *",
+                placeholderOrderNotes: "ملاحظات للشيف أو المندوب (اختياري)",
+                paymentLabel: "طريقة الدفع المفضلة",
+                payCash: "كاش",
+                payCard: "فيزا",
+                subtotalLabel: "المجموع الفرعي",
+                deliveryFeeLabel: "رسوم التوصيل",
+                totalLabel: "الإجمالي النهائي",
+                checkoutSubmitBtn: "تأكيد وحفظ الطلب وإرساله عبر واتساب",
+                emptyCartTitle: "سلة طلباتك فارغة",
+                emptyCartDesc: "تصفح قائمة الطعام وأضف أطباقك المفضلة لتبدأ طلبك.",
+                browseMenuBtn: "تصفح القائمة",
+                accountModalTitle: "حسابي وسجل طلباتي",
+                accountModalSub: "تابع طلباتك السابقة وأعد الطلب بضغطة واحدة",
+                tabOrders: "سجل طلباتي",
+                tabProfile: "بياناتي المحفوظة",
+                profileInfoNote: "احفظ بياناتك هنا ليتم تعبئتها تلقائياً في سلة الطلبات وحجز الطاولات لتوفير وقتك.",
+                labelAddress: "العنوان الافتراضي للتوصيل",
+                saveProfileBtn: "حفظ البيانات",
+                reorderBtn: "إعادة الطلب للسلة",
+                resendWaBtn: "واتساب",
+                noOrdersTitle: "لا توجد طلبات سابقة بعد",
+                noOrdersDesc: "اطلب وجبتك الأولى الآن وستظهر هنا لسهولة إعادة الطلب مستقبلاً!",
+                modalOkBtn: "حسناً، شكراً لكم"
+            },
+            en: {
+                brandName: "ASALA",
+                brandTagline: "Fine Oriental Dining",
+                navHome: "Home",
+                navAbout: "Our Story",
+                navMenu: "Menu",
+                navOffers: "Offers",
+                navReserve: "Book Table",
+                navContact: "Contact",
+                navAccount: "My Account",
+                navCart: "Cart",
+                myOrdersBtn: "Order History",
+                whatsappBtn: "WhatsApp",
+                currency: "EGP",
+                heroBadge: "Rated 4.9★ by over 2,500 happy guests",
+                heroTitle: 'Authentic Flavors Told in <span class="text-transparent bg-clip-text bg-gradient-to-r from-amber-600 to-brand-gold">Every Bite</span>',
+                heroSubtitle: 'At <strong class="text-brand-dark dark:text-white">Asala</strong>, we blend timeless Oriental culinary heritage with modern fine-dining artistry, crafted daily with farm-fresh ingredients.',
+                heroCtaMenu: "Explore Full Menu",
+                heroCtaReserve: "Reserve a Table",
+                statExp: "Years of Mastery",
+                statDishes: "Signature Dishes",
+                statTimeVal: "30m",
+                statTime: "Hot Express Delivery",
+                heroCardBadge: "Most Ordered Today",
+                heroCardTitle: "Asala Royal Mixed Grill",
+                heroCardDesc: "Charcoal-grilled selection served with saffron rice",
+                heroCardBtn: "+ Add to Order",
+                aboutBadge: "OUR STORY & PHILOSOPHY",
+                aboutTitle: 'More Than a Restaurant.. We Craft <span class="text-amber-700 dark:text-brand-gold">Unforgettable Memories</span>',
+                aboutDesc: "Founded with a clear vision: elevating classic Middle Eastern cuisine into a contemporary luxury experience for families, executives, and food connoisseurs.",
+                aboutBox1Title: "Certified Quality",
+                aboutBox1Desc: "100% fresh meats and organic produce harvested daily from local farms.",
+                aboutBox2Title: "100% Halal & Fresh",
+                aboutBox2Desc: "International hygiene & culinary standards",
+                feat1Title: "Farm-Fresh Daily",
+                feat1Desc: "Zero preservatives or frozen ingredients.",
+                feat2Title: "Live Charcoal Grill",
+                feat2Desc: "Secret marinades and authentic smoky flavor.",
+                feat3Title: "Private Family Lounges",
+                feat3Desc: "Dedicated family sections & serene outdoor terrace.",
+                feat4Title: "Thermal Express Delivery",
+                feat4Desc: "Arrives piping hot straight from our ovens.",
+                menuBadge: "CURATED MENU",
+                menuTitle: "Discover Our Signature Dishes",
+                menuSubtitle: "Choose from a rich selection of hot & cold mezze, charcoal grills, main courses, and traditional desserts.",
+                catAll: "All",
+                catAppetizers: "Appetizers",
+                catGrills: "Grills",
+                catMains: "Main Courses",
+                catDesserts: "Desserts",
+                catDrinks: "Drinks",
+                searchPlaceholder: "Search dishes (e.g., Kebab, Kunafa...)",
+                emptySearchTitle: "No matching dishes found",
+                emptySearchDesc: "Try searching with another keyword or browse all categories.",
+                resetFilterBtn: "Show Full Menu",
+                addToCartBtn: "Add to Cart",
+                orderNowBtn: "Order Now",
+                offersBadge: "LIMITED-TIME SPECIALS",
+                offersTitle: "Family Feasts & Chef Combos",
+                offersDesc: "Enjoy complete curated meals at exceptional prices crafted for sharing.",
+                offer1Badge: "25% OFF",
+                offer1Title: "Grand Family Feast (4 Persons)",
+                offer1Desc: "1kg mixed grill + 4 cold mezze + saffron rice + 4 soft drinks + family kunafa tray.",
+                offer2Badge: "Daily Lunch Deal",
+                offer2Title: "Executive Lunch Combo",
+                offer2Desc: "Choice of main course + soup of the day + fresh fattoush salad + fresh juice (12 PM - 4 PM).",
+                resBadge: "INSTANT CONFIRMATION",
+                resTitle: "Reserve Your Table & Enjoy Refined Ambiance",
+                resDesc: "Whether planning a romantic dinner, family gathering, or business lunch, our team will prepare your ideal table.",
+                resDirectLabel: "Direct Reservations via WhatsApp or Phone",
+                resHoursLabel: "Opening Hours",
+                resHoursVal: "Daily from 12:00 PM to 1:00 AM",
+                resVipNote: "For large groups (12+ guests) or private events, mention it in notes for our VIP hall.",
+                resFormHeading: "Reservation Details",
+                labelName: "Full Name *",
+                labelPhone: "Phone / WhatsApp *",
+                labelDate: "Date *",
+                labelTime: "Time *",
+                labelGuests: "Guests *",
+                labelSeating: "Seating Preference",
+                seatIndoor: "Indoor Hall",
+                seatFamily: "Family Section",
+                seatTerrace: "Outdoor Terrace",
+                labelNotes: "Special Requests (Optional)",
+                placeholderName: "Enter your full name",
+                placeholderNotes: "e.g., Baby chair, birthday celebration...",
+                resSubmitBtn: "Confirm & Send via WhatsApp",
+                footerBrand: "Asala Restaurant",
+                footerBio: "Your premier destination for fine Oriental cuisine and charcoal grills, uniting authentic hospitality with world-class standards.",
+                footerHoursTitle: "Opening Hours",
+                daysWeek: "Sat - Wed",
+                daysWeekend: "Thu & Fri",
+                footerContactTitle: "Direct Contact",
+                copyBtn: "Copy Number",
+                copyright: "© 2026 Asala Fine Dining. All rights reserved.",
+                cartTitle: "Your Cart & Checkout",
+                cartSubtitle: "Review your items and complete delivery details",
+                step1Title: "1. Selected Items",
+                clearCart: "Clear Cart",
+                step2Title: "2. Order Type & Customer Details",
+                typeDelivery: "Home Delivery",
+                typePickup: "Branch Pickup",
+                freeLabel: "Free",
+                placeholderAddress: "Full Delivery Address (Area, Street, Building, Floor) *",
+                placeholderOrderNotes: "Notes for Chef or Rider (Optional)",
+                paymentLabel: "Preferred Payment Method",
+                payCash: "Cash",
+                payCard: "Card",
+                subtotalLabel: "Subtotal",
+                deliveryFeeLabel: "Delivery Fee",
+                totalLabel: "Grand Total",
+                checkoutSubmitBtn: "Confirm, Save & Send via WhatsApp",
+                emptyCartTitle: "Your Cart is Empty",
+                emptyCartDesc: "Explore our menu and add your favorite dishes to get started.",
+                browseMenuBtn: "Browse Menu",
+                accountModalTitle: "My Account & Order History",
+                accountModalSub: "Track past orders and reorder with a single tap",
+                tabOrders: "Order History",
+                tabProfile: "Saved Profile",
+                profileInfoNote: "Save your details here to auto-fill checkout and table reservation forms.",
+                labelAddress: "Default Delivery Address",
+                saveProfileBtn: "Save Details",
+                reorderBtn: "Reorder to Cart",
+                resendWaBtn: "WhatsApp",
+                noOrdersTitle: "No Previous Orders Yet",
+                noOrdersDesc: "Place your first order now and it will appear here for quick reordering!",
+                modalOkBtn: "Got it, Thank you"
+            }
+        };
+
+        // 3. Application State (Persisted in localStorage)
+        let currentLang = localStorage.getItem('asala_lang') || 'ar';
+        let currentTheme = localStorage.getItem('asala_theme') || 'dark';
+        let cart = [];
+        let currentCategory = 'all';
+        let orderType = 'delivery';
+
+        // Customer Profile & Order History State
+        let customerProfile = JSON.parse(localStorage.getItem('asala_profile')) || {
+            name: '',
+            phone: '',
+            address: ''
+        };
+
+        let orderHistory = JSON.parse(localStorage.getItem('asala_orders')) || [
+            {
+                orderNumber: 8420,
+                date: "2026-12-12 08:30 PM",
+                type: "delivery",
+                payment: "Cash",
+                subtotal: 163,
+                deliveryFee: 20,
+                total: 183,
+                items: [
+                    { id: 1, qty: 1, price: 95 },
+                    { id: 6, qty: 1, price: 68 }
+                ]
+            }
+        ];
+
+        // 4. Initialization
+        document.addEventListener('DOMContentLoaded', () => {
+            applyTheme(currentTheme);
+            applyLanguage(currentLang);
+            autofillCustomerData();
+            updateOrdersBadge();
+
+            const dateInput = document.getElementById('res-date');
+            if (dateInput) {
+                const today = new Date().toISOString().split('T')[0];
+                dateInput.min = today;
+                dateInput.value = today;
+            }
+        });
+
+        // 5. Theme Switcher (Dark / Light Mode)
+        function toggleTheme() {
+            currentTheme = currentTheme === 'dark' ? 'light' : 'dark';
+            localStorage.setItem('asala_theme', currentTheme);
+            applyTheme(currentTheme);
+        }
+
+        function applyTheme(theme) {
+            const html = document.documentElement;
+            const icon = document.getElementById('theme-icon');
+            if (theme === 'dark') {
+                html.classList.add('dark');
+                icon.className = 'fa-solid fa-sun text-base sm:text-lg';
+            } else {
+                html.classList.remove('dark');
+                icon.className = 'fa-solid fa-moon text-base sm:text-lg';
+            }
+        }
+
+        // 6. Language Switcher (AR / EN with RTL / LTR direction)
+        function toggleLanguage() {
+            currentLang = currentLang === 'ar' ? 'en' : 'ar';
+            localStorage.setItem('asala_lang', currentLang);
+            applyLanguage(currentLang);
+        }
+
+        function applyLanguage(lang) {
+            const html = document.documentElement;
+            html.lang = lang;
+            html.dir = lang === 'ar' ? 'rtl' : 'ltr';
+            document.getElementById('lang-label').textContent = lang === 'ar' ? 'EN' : 'عربي';
+
+            const dict = translations[lang];
+
+            // Translate text / HTML elements
+            document.querySelectorAll('[data-i18n]').forEach(el => {
+                const key = el.getAttribute('data-i18n');
+                if (dict[key]) {
+                    el.innerHTML = dict[key];
+                }
+            });
+
+            // Translate placeholders
+            document.querySelectorAll('[data-i18n-placeholder]').forEach(el => {
+                const key = el.getAttribute('data-i18n-placeholder');
+                if (dict[key]) {
+                    el.placeholder = dict[key];
+                }
+            });
+
+            // Re-render dynamic components in selected language
+            searchMenu();
+            updateCartUI();
+            renderOrderHistory();
+        }
+
+        // 7. Render Menu Items
+        function renderMenu(items) {
+            const grid = document.getElementById('menu-grid');
+            const emptyState = document.getElementById('menu-empty');
+            const dict = translations[currentLang];
+            grid.innerHTML = '';
+
+            if (items.length === 0) {
+                emptyState.classList.remove('hidden');
+                return;
+            }
+            emptyState.classList.add('hidden');
+
+            items.forEach(item => {
+                const itemName = item.name[currentLang];
+                const itemDesc = item.description[currentLang];
+                const itemTag = item.tag[currentLang];
+
+                const card = document.createElement('div');
+                card.className = 'bg-brand-cream dark:bg-brand-cardDark rounded-3xl overflow-hidden border border-gray-200/70 dark:border-white/10 shadow-sm hover:shadow-xl transition-all duration-300 flex flex-col justify-between group';
+                card.innerHTML = `
+                    <div>
+                        <div class="relative h-56 overflow-hidden">
+                            <img src="${item.image}" 
+                                 onerror="this.src='https://placehold.co/600x400/1C1C1E/D4AF37?text=Asala+Dish'"
+                                 alt="${itemName}" 
+                                 class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                            <span class="absolute top-3 start-3 bg-brand-dark/90 backdrop-blur-md text-brand-gold text-xs font-bold px-3 py-1 rounded-full">
+                                ${itemTag}
+                            </span>
+                            <div class="absolute bottom-3 end-3 bg-white/95 dark:bg-brand-dark/90 backdrop-blur-md px-2.5 py-1 rounded-lg flex items-center gap-1 text-xs font-bold text-brand-dark dark:text-white shadow">
+                                <i class="fa-solid fa-star text-brand-gold"></i>
+                                <span>${item.rating}</span>
+                            </div>
+                        </div>
+                        <div class="p-6">
+                            <div class="flex items-start justify-between gap-2 mb-2">
+                                <h3 class="font-heading font-bold text-xl text-brand-dark dark:text-white group-hover:text-amber-700 dark:group-hover:text-brand-gold transition-colors">${itemName}</h3>
+                                <span class="font-heading font-extrabold text-lg text-amber-700 dark:text-brand-gold whitespace-nowrap">${item.price} ${dict.currency}</span>
+                            </div>
+                            <p class="text-gray-600 dark:text-gray-400 text-sm leading-relaxed">${itemDesc}</p>
+                        </div>
+                    </div>
+                    <div class="px-6 pb-6 pt-2 flex items-center gap-2">
+                        <button onclick="addToCart(${item.id})" 
+                                class="flex-1 py-3 rounded-xl bg-brand-dark dark:bg-white/10 hover:bg-brand-gold dark:hover:bg-brand-gold text-white hover:text-brand-dark dark:hover:text-brand-dark font-heading font-bold text-sm transition-colors flex items-center justify-center gap-2">
+                            <i class="fa-solid fa-cart-plus"></i>
+                            <span>${dict.addToCartBtn}</span>
+                        </button>
+                        <button onclick="orderDirectWhatsApp(${item.id})" 
+                                class="px-4 py-3 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-heading font-bold text-sm transition-colors flex items-center justify-center gap-1.5 shrink-0">
+                            <i class="fa-brands fa-whatsapp text-lg"></i>
+                            <span>${dict.orderNowBtn}</span>
+                        </button>
+                    </div>
+                `;
+                grid.appendChild(card);
+            });
+        }
+
+        // 8. Filter & Search
+        function filterMenu(category) {
+            currentCategory = category;
+            document.querySelectorAll('.menu-tab').forEach(btn => {
+                if (btn.dataset.cat === category) {
+                    btn.className = 'menu-tab active px-5 py-2.5 rounded-xl font-heading font-bold text-sm whitespace-nowrap transition-all bg-brand-dark dark:bg-brand-gold text-brand-gold dark:text-brand-dark shadow';
+                } else {
+                    btn.className = 'menu-tab px-5 py-2.5 rounded-xl font-heading font-bold text-sm whitespace-nowrap transition-all text-gray-600 dark:text-gray-300 hover:bg-white dark:hover:bg-white/10';
+                }
+            });
+            searchMenu();
+        }
+
+        function searchMenu() {
+            const query = document.getElementById('menu-search').value.trim().toLowerCase();
+            const filtered = menuItems.filter(item => {
+                const matchesCat = currentCategory === 'all' || item.category === currentCategory;
+                const matchesQuery = item.name.ar.toLowerCase().includes(query) ||
+                                     item.name.en.toLowerCase().includes(query) ||
+                                     item.description.ar.toLowerCase().includes(query) ||
+                                     item.description.en.toLowerCase().includes(query);
+                return matchesCat && matchesQuery;
+            });
+            renderMenu(filtered);
+        }
+
+        function resetFilters() {
+            document.getElementById('menu-search').value = '';
+            filterMenu('all');
+        }
+
+        // 9. Cart Operations
+        function addToCart(id) {
+            const dish = menuItems.find(item => item.id === id);
+            if (!dish) return;
+
+            const existing = cart.find(item => item.id === id);
+            if (existing) {
+                existing.qty += 1;
+            } else {
+                cart.push({ id: dish.id, price: dish.price, image: dish.image, qty: 1 });
+            }
+
+            updateCartUI();
+            const msg = currentLang === 'ar'
+                ? `تمت إضافة "${dish.name.ar}" إلى سلة طلباتك`
+                : `Added "${dish.name.en}" to your cart`;
+            showToast(msg);
+        }
+
+        function addOfferToCart(offerKey) {
+            const offer = offersData[offerKey];
+            if (!offer) return;
+
+            const existing = cart.find(item => item.id === offer.id);
+            if (existing) {
+                existing.qty += 1;
+            } else {
+                cart.push({ id: offer.id, price: offer.price, image: offer.image, qty: 1 });
+            }
+            updateCartUI();
+            const msg = currentLang === 'ar'
+                ? `تمت إضافة "${offer.name.ar}" إلى السلة`
+                : `Added "${offer.name.en}" to cart`;
+            showToast(msg);
+        }
+
+        function getItemDetailsById(id) {
+            if (typeof id === 'number') {
+                const dish = menuItems.find(m => m.id === id);
+                return dish ? { name: dish.name[currentLang], image: dish.image } : { name: 'Item', image: '' };
+            }
+            if (id === 'offer-1') return { name: offersData.offer1.name[currentLang], image: offersData.offer1.image };
+            if (id === 'offer-2') return { name: offersData.offer2.name[currentLang], image: offersData.offer2.image };
+            return { name: 'Special Item', image: '' };
+        }
+
+        function changeQty(id, delta) {
+            const index = cart.findIndex(item => item.id === id);
+            if (index === -1) return;
+            cart[index].qty += delta;
+            if (cart[index].qty <= 0) {
+                cart.splice(index, 1);
+            }
+            updateCartUI();
+        }
+
+        function clearCart() {
+            cart = [];
+            updateCartUI();
+        }
+
+        function setOrderType(type) {
+            orderType = type;
+            const btnDelivery = document.getElementById('btn-delivery');
+            const btnPickup = document.getElementById('btn-pickup');
+            const addressWrapper = document.getElementById('address-field-wrapper');
+
+            if (type === 'delivery') {
+                btnDelivery.className = 'p-3.5 rounded-2xl border-2 border-brand-gold bg-brand-gold/10 text-brand-dark dark:text-white flex items-center gap-3 transition-all text-start';
+                btnPickup.className = 'p-3.5 rounded-2xl border-2 border-gray-200 dark:border-white/10 bg-brand-cream dark:bg-brand-cardDark text-gray-600 dark:text-gray-300 flex items-center gap-3 transition-all text-start';
+                addressWrapper.classList.remove('hidden');
+            } else {
+                btnPickup.className = 'p-3.5 rounded-2xl border-2 border-brand-gold bg-brand-gold/10 text-brand-dark dark:text-white flex items-center gap-3 transition-all text-start';
+                btnDelivery.className = 'p-3.5 rounded-2xl border-2 border-gray-200 dark:border-white/10 bg-brand-cream dark:bg-brand-cardDark text-gray-600 dark:text-gray-300 flex items-center gap-3 transition-all text-start';
+                addressWrapper.classList.add('hidden');
+            }
+            updateCartUI();
+        }
+
+        function updateCartUI() {
+            const badge = document.getElementById('cart-badge');
+            const mobileBadge = document.getElementById('mobile-cart-badge');
+            const drawerBadge = document.getElementById('drawer-cart-badge');
+            const cartBtn = document.getElementById('cart-trigger-btn');
+            const container = document.getElementById('cart-items-container');
+            const checkoutSection = document.getElementById('cart-checkout-section');
+            const clearBtn = document.getElementById('clear-cart-btn');
+            const dict = translations[currentLang];
+
+            const totalQty = cart.reduce((sum, item) => sum + item.qty, 0);
+            const prevQty = parseInt(badge.textContent || '0', 10);
+            badge.textContent = totalQty;
+            if (mobileBadge) mobileBadge.textContent = totalQty;
+            if (drawerBadge) drawerBadge.textContent = totalQty;
+
+            if (totalQty > prevQty && cartBtn) {
+                cartBtn.classList.remove('cart-pop');
+                void cartBtn.offsetWidth;
+                cartBtn.classList.add('cart-pop');
+            }
+
+            if (cart.length === 0) {
+                container.innerHTML = `
+                    <div class="flex flex-col items-center justify-center text-center py-12 space-y-3 bg-brand-cream dark:bg-brand-cardDark rounded-3xl border border-dashed border-gray-300 dark:border-white/15">
+                        <div class="w-16 h-16 rounded-full bg-brand-gold/15 flex items-center justify-center text-amber-700 dark:text-brand-gold text-2xl">
+                            <i class="fa-solid fa-basket-shopping"></i>
+                        </div>
+                        <h4 class="font-heading font-bold text-base text-brand-dark dark:text-white">${dict.emptyCartTitle}</h4>
+                        <p class="text-gray-500 dark:text-gray-400 text-xs max-w-xs px-4">${dict.emptyCartDesc}</p>
+                        <button onclick="toggleCart()" class="mt-2 px-5 py-2.5 rounded-xl bg-brand-gold text-brand-dark font-heading font-bold text-xs">
+                            ${dict.browseMenuBtn}
+                        </button>
+                    </div>
+                `;
+                checkoutSection.classList.add('hidden');
+                clearBtn.classList.add('hidden');
+                return;
+            }
+
+            checkoutSection.classList.remove('hidden');
+            clearBtn.classList.remove('hidden');
+
+            container.innerHTML = cart.map(item => {
+                const details = getItemDetailsById(item.id);
+                const idParam = typeof item.id === 'string' ? `'${item.id}'` : item.id;
+                return `
+                    <div class="flex items-center gap-3 bg-brand-cream dark:bg-brand-cardDark p-3 rounded-2xl border border-gray-200/70 dark:border-white/10">
+                        <img src="${details.image || item.image}" alt="${details.name}" class="w-16 h-16 rounded-xl object-cover shrink-0">
+                        <div class="flex-1 min-w-0">
+                            <h4 class="font-heading font-bold text-sm text-brand-dark dark:text-white truncate">${details.name}</h4>
+                            <span class="text-xs font-extrabold text-amber-700 dark:text-brand-gold">${item.price * item.qty} ${dict.currency}</span>
+                        </div>
+                        <div class="flex items-center gap-2 bg-white dark:bg-brand-dark px-2.5 py-1.5 rounded-xl border border-gray-200 dark:border-white/10">
+                            <button onclick="changeQty(${idParam}, 1)" class="w-6 h-6 flex items-center justify-center text-brand-dark dark:text-white font-bold hover:text-amber-600">+</button>
+                            <span class="text-xs font-extrabold w-4 text-center text-brand-dark dark:text-white">${item.qty}</span>
+                            <button onclick="changeQty(${idParam}, -1)" class="w-6 h-6 flex items-center justify-center text-brand-dark dark:text-white font-bold hover:text-red-500">-</button>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+
+            const subtotal = cart.reduce((sum, item) => sum + (item.price * item.qty), 0);
+            const deliveryFee = orderType === 'delivery' ? 20 : 0;
+            const total = subtotal + deliveryFee;
+
+            document.getElementById('cart-subtotal').textContent = `${subtotal} ${dict.currency}`;
+            document.getElementById('cart-delivery-fee').textContent = deliveryFee === 0 ? dict.freeLabel : `${deliveryFee} ${dict.currency}`;
+            document.getElementById('cart-total').textContent = `${total} ${dict.currency}`;
+        }
+
+        // 10. Direct Single-Item Order via WhatsApp
+        function orderDirectWhatsApp(itemKeyOrId) {
+            let itemName = '';
+            let itemPrice = 0;
+
+            if (typeof itemKeyOrId === 'number') {
+                const dish = menuItems.find(m => m.id === itemKeyOrId);
+                if (!dish) return;
+                itemName = dish.name[currentLang];
+                itemPrice = dish.price;
+            } else if (offersData[itemKeyOrId]) {
+                itemName = offersData[itemKeyOrId].name[currentLang];
+                itemPrice = offersData[itemKeyOrId].price;
+            }
+
+            const msg = currentLang === 'ar'
+                ? [
+                    `🍽️ *طلب سريع جديد - مطعم أصالة*`,
+                    `━━━━━━━━━━━━━━━`,
+                    `🔸 *الصنف المطلوب:* ${itemName}`,
+                    `💰 *السعر:* ${itemPrice} ج.م`,
+                    `━━━━━━━━━━━━━━━`,
+                    `أرجو تأكيد الطلب وتوضيح وقت التجهيز/التوصيل.`
+                  ].join('\n')
+                : [
+                    `🍽️ *Quick Order - Asala Fine Dining*`,
+                    `━━━━━━━━━━━━━━━`,
+                    `🔸 *Item:* ${itemName}`,
+                    `💰 *Price:* ${itemPrice} EGP`,
+                    `━━━━━━━━━━━━━━━`,
+                    `Please confirm availability and preparation/delivery time.`
+                  ].join('\n');
+
+            openWhatsAppLink(msg);
+        }
+
+        // 11. Checkout Order -> Save to Account History + Send to WhatsApp
+        function checkoutOrder() {
+            const name = document.getElementById('order-name').value.trim();
+            const phone = document.getElementById('order-phone').value.trim();
+            const address = document.getElementById('order-address').value.trim();
+            const notes = document.getElementById('order-notes').value.trim();
+            const payment = document.querySelector('input[name="paymentMethod"]:checked').value;
+
+            if (!name) {
+                showToast(currentLang === 'ar' ? 'يرجى إدخال الاسم الكامل' : 'Please enter your full name');
+                document.getElementById('order-name').focus();
+                return;
+            }
+            if (!phone) {
+                showToast(currentLang === 'ar' ? 'يرجى إدخال رقم الهاتف للتواصل' : 'Please enter your phone number');
+                document.getElementById('order-phone').focus();
+                return;
+            }
+            if (orderType === 'delivery' && !address) {
+                showToast(currentLang === 'ar' ? 'يرجى إدخال عنوان التوصيل بالتفصيل' : 'Please enter your delivery address');
+                document.getElementById('order-address').focus();
+                return;
+            }
+
+            // Save customer profile automatically for future convenience
+            customerProfile = { name, phone, address: address || customerProfile.address };
+            localStorage.setItem('asala_profile', JSON.stringify(customerProfile));
+            autofillCustomerData();
+
+            const orderNumber = Math.floor(1000 + Math.random() * 9000);
+            const subtotal = cart.reduce((sum, item) => sum + (item.price * item.qty), 0);
+            const deliveryFee = orderType === 'delivery' ? 20 : 0;
+            const total = subtotal + deliveryFee;
+
+            // Save Order in Customer Account History
+            const newOrderRecord = {
+                orderNumber,
+                date: new Date().toLocaleString(currentLang === 'ar' ? 'ar-EG' : 'en-US', { dateStyle: 'medium', timeStyle: 'short' }),
+                type: orderType,
+                payment,
+                subtotal,
+                deliveryFee,
+                total,
+                items: cart.map(c => ({ id: c.id, qty: c.qty, price: c.price }))
+            };
+            orderHistory.unshift(newOrderRecord);
+            localStorage.setItem('asala_orders', JSON.stringify(orderHistory));
+            updateOrdersBadge();
+            renderOrderHistory();
+
+            // Format WhatsApp Message
+            const waText = buildOrderWhatsAppMessage(newOrderRecord, name, phone, address, notes);
+            openWhatsAppLink(waText);
+
+            cart = [];
+            updateCartUI();
+            toggleCart();
+
+            if (currentLang === 'ar') {
+                openConfirmModal(
+                    `تم حفظ طلبك #${orderNumber} وتحويله لواتساب`,
+                    `تم حفظ الفاتورة في سجل طلباتك بحسابك، وفتح محادثة واتساب مع مطعم أصالة (${DISPLAY_PHONE}). اضغط إرسال في واتساب لتأكيد الطلب فوراً.`
+                );
+            } else {
+                openConfirmModal(
+                    `Order #${orderNumber} Saved & Sent to WhatsApp`,
+                    `Your order is saved in your Account History, and WhatsApp chat with Asala (${DISPLAY_PHONE}) has been opened. Tap Send in WhatsApp to confirm.`
+                );
+            }
+        }
+
+        function buildOrderWhatsAppMessage(order, name, phone, address, notes) {
+            const itemsList = order.items.map((item, idx) => {
+                const details = getItemDetailsById(item.id);
+                return `${idx + 1}. *${details.name}* × (${item.qty}) = ${item.price * item.qty} ${currentLang === 'ar' ? 'ج.م' : 'EGP'}`;
+            }).join('\n');
+
+            if (currentLang === 'ar') {
+                return [
+                    `🛍️ *طلب جديد - مطعم أصالة (#${order.orderNumber})*`,
+                    `━━━━━━━━━━━━━━━`,
+                    `👤 *الاسم:* ${name}`,
+                    `📱 *الهاتف:* ${phone}`,
+                    `🚚 *الاستلام:* ${order.type === 'delivery' ? 'توصيل للمنزل' : 'استلام من الفرع'}`,
+                    order.type === 'delivery' && address ? `📍 *العنوان:* ${address}` : null,
+                    `💳 *الدفع:* ${order.payment}`,
+                    notes ? `📝 *ملاحظات:* ${notes}` : null,
+                    `━━━━━━━━━━━━━━━`,
+                    `📋 *الأصناف المطلوبة:*`,
+                    itemsList,
+                    `━━━━━━━━━━━━━━━`,
+                    `💵 *المجموع الفرعي:* ${order.subtotal} ج.م`,
+                    `🛵 *رسوم التوصيل:* ${order.deliveryFee === 0 ? 'مجاناً' : order.deliveryFee + ' ج.م'}`,
+                    `💰 *الإجمالي النهائي:* *${order.total} ج.م*`,
+                    `━━━━━━━━━━━━━━━`,
+                    `يرجى تأكيد استلام الطلب.`
+                ].filter(Boolean).join('\n');
+            } else {
+                return [
+                    `🛍️ *New Order - Asala Fine Dining (#${order.orderNumber})*`,
+                    `━━━━━━━━━━━━━━━`,
+                    `👤 *Name:* ${name}`,
+                    `📱 *Phone:* ${phone}`,
+                    `🚚 *Type:* ${order.type === 'delivery' ? 'Home Delivery' : 'Branch Pickup'}`,
+                    order.type === 'delivery' && address ? `📍 *Address:* ${address}` : null,
+                    `💳 *Payment:* ${order.payment}`,
+                    notes ? `📝 *Notes:* ${notes}` : null,
+                    `━━━━━━━━━━━━━━━`,
+                    `📋 *Order Items:*`,
+                    itemsList,
+                    `━━━━━━━━━━━━━━━`,
+                    `💵 *Subtotal:* ${order.subtotal} EGP`,
+                    `🛵 *Delivery:* ${order.deliveryFee === 0 ? 'Free' : order.deliveryFee + ' EGP'}`,
+                    `💰 *Grand Total:* *${order.total} EGP*`,
+                    `━━━━━━━━━━━━━━━`,
+                    `Please confirm receipt of my order.`
+                ].filter(Boolean).join('\n');
+            }
+        }
+
+        // 12. Customer Account & Order History Logic
+        function toggleAccountModal() {
+            const modal = document.getElementById('account-modal');
+            modal.classList.toggle('hidden');
+            if (!modal.classList.contains('hidden')) {
+                renderOrderHistory();
+                autofillCustomerData();
+            }
+        }
+
+        function switchAccountTab(tab) {
+            const ordersTab = document.getElementById('account-tab-orders');
+            const profileTab = document.getElementById('account-tab-profile');
+            const btnOrders = document.getElementById('tab-btn-orders');
+            const btnProfile = document.getElementById('tab-btn-profile');
+
+            if (tab === 'orders') {
+                ordersTab.classList.remove('hidden');
+                profileTab.classList.add('hidden');
+                btnOrders.className = 'pb-3 font-heading font-bold text-sm border-b-2 border-brand-gold text-amber-700 dark:text-brand-gold transition-colors';
+                btnProfile.className = 'pb-3 font-heading font-bold text-sm border-b-2 border-transparent text-gray-500 hover:text-brand-dark dark:hover:text-white transition-colors';
+            } else {
+                ordersTab.classList.add('hidden');
+                profileTab.classList.remove('hidden');
+                btnProfile.className = 'pb-3 font-heading font-bold text-sm border-b-2 border-brand-gold text-amber-700 dark:text-brand-gold transition-colors';
+                btnOrders.className = 'pb-3 font-heading font-bold text-sm border-b-2 border-transparent text-gray-500 hover:text-brand-dark dark:hover:text-white transition-colors';
+            }
+        }
+
+        function renderOrderHistory() {
+            const container = document.getElementById('account-tab-orders');
+            const dict = translations[currentLang];
+
+            if (!orderHistory || orderHistory.length === 0) {
+                container.innerHTML = `
+                    <div class="text-center py-12 space-y-3">
+                        <i class="fa-solid fa-receipt text-4xl text-gray-300 dark:text-gray-600"></i>
+                        <h4 class="font-heading font-bold text-lg text-brand-dark dark:text-white">${dict.noOrdersTitle}</h4>
+                        <p class="text-xs text-gray-500">${dict.noOrdersDesc}</p>
+                    </div>
+                `;
+                return;
+            }
+
+            container.innerHTML = orderHistory.map((order, idx) => {
+                const itemsSummary = order.items.map(it => {
+                    const info = getItemDetailsById(it.id);
+                    return `${info.name} (×${it.qty})`;
+                }).join(' • ');
+
+                const typeLabel = order.type === 'delivery' ? dict.typeDelivery : dict.typePickup;
+
+                return `
+                    <div class="bg-brand-cream dark:bg-brand-dark p-4 sm:p-5 rounded-2xl border border-gray-200 dark:border-white/10 space-y-3">
+                        <div class="flex flex-wrap items-center justify-between gap-2 pb-2 border-b border-gray-200 dark:border-white/10">
+                            <div class="flex items-center gap-2.5">
+                                <span class="px-2.5 py-1 rounded-lg bg-brand-gold/20 text-amber-800 dark:text-brand-gold font-heading font-extrabold text-xs">
+                                    #${order.orderNumber}
+                                </span>
+                                <span class="text-xs text-gray-500 dark:text-gray-400">${order.date}</span>
+                            </div>
+                            <span class="text-xs font-bold px-2.5 py-1 rounded-full bg-emerald-500/15 text-emerald-600 dark:text-emerald-400">
+                                ${typeLabel}
+                            </span>
+                        </div>
+                        
+                        <p class="text-sm font-medium text-brand-dark dark:text-gray-200 leading-relaxed">
+                            ${itemsSummary}
+                        </p>
+
+                        <div class="flex flex-wrap items-center justify-between gap-3 pt-2">
+                            <div>
+                                <span class="text-xs text-gray-500 block">${dict.totalLabel}</span>
+                                <span class="font-heading font-black text-base text-amber-700 dark:text-brand-gold">${order.total} ${dict.currency}</span>
+                            </div>
+                            <div class="flex items-center gap-2">
+                                <button onclick="resendOrderWhatsApp(${idx})" class="px-3.5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-heading font-bold text-xs flex items-center gap-1.5 transition-colors">
+                                    <i class="fa-brands fa-whatsapp text-sm"></i>
+                                    <span>${dict.resendWaBtn}</span>
+                                </button>
+                                <button onclick="reorderFromHistory(${idx})" class="px-4 py-2 rounded-xl bg-brand-dark dark:bg-brand-gold text-brand-gold dark:text-brand-dark font-heading font-bold text-xs flex items-center gap-1.5 hover:opacity-90 transition-opacity">
+                                    <i class="fa-solid fa-rotate-right"></i>
+                                    <span>${dict.reorderBtn}</span>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        function reorderFromHistory(orderIndex) {
+            const order = orderHistory[orderIndex];
+            if (!order) return;
+
+            order.items.forEach(histItem => {
+                const existing = cart.find(c => c.id === histItem.id);
+                if (existing) {
+                    existing.qty += histItem.qty;
+                } else {
+                    const details = getItemDetailsById(histItem.id);
+                    cart.push({ id: histItem.id, price: histItem.price, image: details.image, qty: histItem.qty });
+                }
+            });
+
+            updateCartUI();
+            toggleAccountModal();
+            toggleCart();
+            showToast(currentLang === 'ar' ? 'تمت إضافة أصناف الطلب إلى السلة بنجاح' : 'Order items added to your cart');
+        }
+
+        function resendOrderWhatsApp(orderIndex) {
+            const order = orderHistory[orderIndex];
+            if (!order) return;
+            const msg = buildOrderWhatsAppMessage(
+                order,
+                customerProfile.name || (currentLang === 'ar' ? 'عميل أصالة' : 'Asala Guest'),
+                customerProfile.phone || DISPLAY_PHONE,
+                customerProfile.address || '',
+                ''
+            );
+            openWhatsAppLink(msg);
+        }
+
+        function saveCustomerProfile(e) {
+            e.preventDefault();
+            customerProfile = {
+                name: document.getElementById('prof-name').value.trim(),
+                phone: document.getElementById('prof-phone').value.trim(),
+                address: document.getElementById('prof-address').value.trim()
+            };
+            localStorage.setItem('asala_profile', JSON.stringify(customerProfile));
+            autofillCustomerData();
+            showToast(currentLang === 'ar' ? 'تم حفظ بياناتك بنجاح' : 'Profile saved successfully');
+        }
+
+        function autofillCustomerData() {
+            if (customerProfile.name) {
+                document.getElementById('order-name').value = customerProfile.name;
+                document.getElementById('res-name').value = customerProfile.name;
+                document.getElementById('prof-name').value = customerProfile.name;
+            }
+            if (customerProfile.phone) {
+                document.getElementById('order-phone').value = customerProfile.phone;
+                document.getElementById('res-phone').value = customerProfile.phone;
+                document.getElementById('prof-phone').value = customerProfile.phone;
+            }
+            if (customerProfile.address) {
+                document.getElementById('order-address').value = customerProfile.address;
+                document.getElementById('prof-address').value = customerProfile.address;
+            }
+        }
+
+        function updateOrdersBadge() {
+            document.getElementById('orders-badge').textContent = orderHistory.length;
+        }
+
+        // 13. Reservation Submission
+        function handleReservation(e) {
+            e.preventDefault();
+            const name = document.getElementById('res-name').value.trim();
+            const phone = document.getElementById('res-phone').value.trim();
+            const date = document.getElementById('res-date').value;
+            const time = document.getElementById('res-time').value;
+            const guests = document.getElementById('res-guests').value;
+            const seating = document.querySelector('input[name="seating"]:checked').value;
+            const notes = document.getElementById('res-notes').value.trim();
+
+            const reservationMsg = currentLang === 'ar'
+                ? [
+                    `📅 *طلب حجز طاولة - مطعم أصالة*`,
+                    `━━━━━━━━━━━━━━━`,
+                    `👤 *الاسم:* ${name}`,
+                    `📱 *الهاتف:* ${phone}`,
+                    `📆 *التاريخ:* ${date}`,
+                    `⏰ *الوقت:* ${time}`,
+                    `👥 *الضيوف:* ${guests}`,
+                    `🪑 *الجلسة:* ${seating}`,
+                    notes ? `📝 *ملاحظات:* ${notes}` : null,
+                    `━━━━━━━━━━━━━━━`,
+                    `أرجو تأكيد توفر الطاولة.`
+                  ].filter(Boolean).join('\n')
+                : [
+                    `📅 *Table Reservation - Asala Fine Dining*`,
+                    `━━━━━━━━━━━━━━━`,
+                    `👤 *Name:* ${name}`,
+                    `📱 *Phone:* ${phone}`,
+                    `📆 *Date:* ${date}`,
+                    `⏰ *Time:* ${time}`,
+                    `👥 *Guests:* ${guests}`,
+                    `🪑 *Seating:* ${seating}`,
+                    notes ? `📝 *Notes:* ${notes}` : null,
+                    `━━━━━━━━━━━━━━━`,
+                    `Please confirm table availability.`
+                  ].filter(Boolean).join('\n');
+
+            openWhatsAppLink(reservationMsg);
+
+            if (currentLang === 'ar') {
+                openConfirmModal(
+                    'جاري إرسال طلب الحجز عبر واتساب!',
+                    `أهلاً بك ${name}. تم فتح محادثة واتساب مع مطعم أصالة (${DISPLAY_PHONE}) متضمنة تفاصيل حجزك.`
+                );
+            } else {
+                openConfirmModal(
+                    'Sending Reservation via WhatsApp!',
+                    `Welcome ${name}. WhatsApp chat with Asala (${DISPLAY_PHONE}) has been opened with your booking details.`
+                );
+            }
+        }
+
+        // 14. Utilities
+        function openWhatsAppLink(messageText) {
+            const url = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(messageText)}`;
+            window.open(url, '_blank', 'noopener,noreferrer');
+        }
+
+        function copyPhoneNumber() {
+            const tempInput = document.createElement('input');
+            tempInput.value = DISPLAY_PHONE;
+            document.body.appendChild(tempInput);
+            tempInput.select();
+            document.execCommand('copy');
+            document.body.removeChild(tempInput);
+            showToast(currentLang === 'ar' ? `تم نسخ الرقم ${DISPLAY_PHONE}` : `Copied ${DISPLAY_PHONE}`);
+        }
+
+        function toggleCart() {
+            document.getElementById('cart-drawer').classList.toggle('hidden');
+        }
+
+        function toggleMobileMenu() {
+            document.getElementById('mobile-menu').classList.toggle('hidden');
+        }
+
+        function openConfirmModal(title, body) {
+            document.getElementById('modal-title').textContent = title;
+            document.getElementById('modal-body').textContent = body;
+            document.getElementById('confirm-modal').classList.remove('hidden');
+        }
+
+        function closeConfirmModal() {
+            document.getElementById('confirm-modal').classList.add('hidden');
+        }
+
+        let toastTimeout;
+        function showToast(message) {
+            const toast = document.getElementById('toast');
+            document.getElementById('toast-message').textContent = message;
+            toast.classList.remove('translate-y-24', 'opacity-0');
+            clearTimeout(toastTimeout);
+            toastTimeout = setTimeout(() => {
+                toast.classList.add('translate-y-24', 'opacity-0');
+            }, 3000);
+        }
+    </script>
+</body>
+</html>
